@@ -15,3 +15,9 @@ Eigenes Foto der Inhaberin Chuan, von Aldias am 27.11.2026 geliefert. Fassung 3:
 ## Echte Fotos später einsetzen
 
 Ein eigenes Foto im gleichen Seitenverhältnis wie der Platzhalter ersetzt ihn, indem `src`, `width`, `height` und `alt` im `<img>` getauscht werden (Einwilligung abgebildeter Personen vorausgesetzt).
+
+## Fassung 4: Retusche und Stimmungsbilder
+
+- Porträt (chuan-portrait-480/696.webp) seit Fassung 4 aus der retuschierten Vorlage `thai-massage/eigene-fotos/chuan-retuschiert-696x920.png` (Hautunreinheit über der Augenbraue entfernt, gleicher Ausschnitt); webp ohne EXIF. Das unbearbeitete Original wird nicht mehr verwendet.
+- `bilder/stimmung/*.webp`: KI-generierte Stillleben (Lotus auf Wasser, Orchidee mit Frangipani, Keramikschale mit Öl, gerollte Tücher), erzeugt am 30.11.2026 über den vidIQ-Konnektor (Modell GPT Image 2.6), keine Personen, keine echten Räume; Einzelheiten in `bilder/stimmung/LIES-MICH.md`. Auf der Seite im Fuß als KI-Illustration gekennzeichnet. Nicht verwendet: Kräuterstempel (keine Leistung der Preisliste) und Dampf.
+- `bilder/og.jpg`: Vorschaubild für Link-Vorschauen, aus Lotus-Zeichnung und Name gerendert (keine Fotos).

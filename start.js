@@ -26,7 +26,12 @@
   /* Überschriften: Wort für Wort aufsteigen */
   d.querySelectorAll('h2[data-r]').forEach(function(h){
     var t = h.textContent.trim().split(/\s+/);
-    h.innerHTML = t.map(function(wd, i){ return '<span class="wz"><span style="--i:' + i + '">' + wd + '</span></span>'; }).join(' ');
+    while(h.firstChild) h.removeChild(h.firstChild);
+    t.forEach(function(wd, i){
+      if(i) h.appendChild(d.createTextNode(' '));
+      var o = d.createElement('span'), n = d.createElement('span');
+      o.className = 'wz'; n.style.setProperty('--i', i); n.textContent = wd; o.appendChild(n); h.appendChild(o);
+    });
     h.classList.add('wortweise');
   });
   d.querySelectorAll('.grp ul').forEach(function(l){ l.querySelectorAll('li').forEach(function(li, i){ li.style.setProperty('--d', (i * 90) + 'ms'); }); });
@@ -48,8 +53,9 @@
 
   /* ===== Staub: feine goldene Partikel (Canvas, sparsam, pausiert außerhalb des Sichtfelds) ===== */
   function staub(cv, anzahl){
-    if(!cv || reduce) return;
-    var cx = cv.getContext('2d'), dpr = Math.min(w.devicePixelRatio || 1, 1.5), W = 0, H = 0, sichtbar = false, lauf = false, pt = [], last = 0;
+    if(!cv || reduce || !("IntersectionObserver" in w)) return;
+    var cx = cv.getContext && cv.getContext('2d'); if(!cx) return;
+    var _cx, dpr = Math.min(w.devicePixelRatio || 1, 1.5), W = 0, H = 0, sichtbar = false, lauf = false, pt = [], last = 0;
     var spr = d.createElement('canvas'); spr.width = spr.height = 32;
     var g = spr.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
     gr.addColorStop(0, 'rgba(255,230,170,1)'); gr.addColorStop(.35, 'rgba(240,190,100,.55)'); gr.addColorStop(1, 'rgba(240,190,100,0)');
@@ -100,8 +106,10 @@
     var mr = main.getBoundingClientRect(), top = mr.top + w.scrollY, left = mr.left, W = main.clientWidth, H = main.scrollHeight, vh = w.innerHeight;
     mainTop = top;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
-    var herz = d.getElementById('herz').getBoundingClientRect();
-    hx = herz.left + herz.width / 2 - left; hy = herz.top + herz.height / 2 + w.scrollY - top;
+    /* Lotusmitte aus der festen SVG-Koordinate (200|110), unabhängig von der Öffnungs-Animation */
+    var ls = d.querySelector('.lotus'), pt = ls.createSVGPoint(); pt.x = 200; pt.y = 110;
+    var sp = pt.matrixTransform(ls.getScreenCTM());
+    hx = sp.x - left; hy = sp.y + w.scrollY - top;
     var wrap = d.querySelector('.preise .wrap'), wr = wrap.getBoundingClientRect(), pad = parseFloat(getComputedStyle(wrap).paddingLeft) || 22;
     var cl = wr.left - left + pad, off = Math.min(46, cl * .56);
     var xL = Math.max(9, cl - off), xR = W - xL, cxm = W / 2, amp = Math.min(13, off * .35);
@@ -185,7 +193,7 @@
     if(!started) return 0;
     if(s <= anker[0].s) return anker[0].l;
     for(var i = 1; i < anker.length; i++){
-      if(s <= anker[i].s){ var a = anker[i - 1], b = anker[i]; return a.l + (b.l - a.l) * (s - a.s) / (b.s - a.s); }
+      if(s <= anker[i].s){ var a = anker[i - 1], b = anker[i]; if(b.s <= a.s) return b.l; return a.l + (b.l - a.l) * (s - a.s) / (b.s - a.s); }
     }
     return total;
   }
@@ -214,7 +222,7 @@
     var vh = w.innerHeight, sy = w.scrollY;
     bands.forEach(function(b){ var r = b.getBoundingClientRect(); if(r.bottom < -50 || r.top > vh + 50) return; var f = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); b.firstElementChild.style.setProperty('--py', (-f * 8).toFixed(2) + '%'); });
     karten.forEach(function(b){ var r = b.getBoundingClientRect(); if(r.bottom < -50 || r.top > vh + 50) return; var f = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); b.firstElementChild.style.setProperty('--py', (-f * 6).toFixed(2) + '%'); });
-    bortes.forEach(function(b){ var r = b.parentNode.getBoundingClientRect(); if(r.bottom < -10 || r.top > vh + 10) return; b.style.setProperty('--bx', (-((sy * .22) % 160)).toFixed(1) + 'px'); });
+    bortes.forEach(function(b){ var r = b.parentNode.getBoundingClientRect(); if(r.bottom < -10 || r.top > vh + 10) return; b.style.setProperty('--bx', (-((sy * .22) % 136)).toFixed(1) + 'px'); });
     if(geist){ var r = geist.parentNode.getBoundingClientRect(); if(r.bottom > 0 && r.top < vh) geist.style.setProperty('--gx', ((r.top / vh) * -120 - 40).toFixed(0) + 'px'); }
     if(heroBild && sy < vh * 1.2) heroBild.style.setProperty('--hy', (sy * .22).toFixed(0) + 'px');
   }
@@ -228,15 +236,26 @@
   function folge(){ lauf2 = false; var rest = zeichnen(false); if(Math.abs(rest) > .4){ lauf2 = true; requestAnimationFrame(folge); } }
   w.addEventListener('scroll', function(){ if(!started && w.scrollY > 40) started = true; if(!tick){ tick = true; requestAnimationFrame(takt); } }, {passive:true});
   var rt;
-  function neu(){ clearTimeout(rt); rt = setTimeout(function(){ bauen(); parallax(); }, 120); }
+  function neu(){ clearTimeout(rt); rt = setTimeout(function(){ bauen(); if(!reduce) parallax(); }, 120); }
+  d.addEventListener('toggle', function(){ neu(); setTimeout(neu, 520); }, true); /* geöffnete Fragen verschieben den Rest der Seite (Animation 450 ms) */
   w.addEventListener('resize', neu);
   w.addEventListener('load', neu);
   if('ResizeObserver' in w) new ResizeObserver(neu).observe(d.body);
   if(d.fonts && d.fonts.ready) d.fonts.ready.then(neu);
-  bauen(); parallax();
+  bauen(); if(!reduce) parallax();
+  if(w.scrollY > 40) started = true; /* Neuladen mitten auf der Seite */
   /* der Faden wächst erst, wenn der Lotus aufgegangen ist (Herz nach etwa 3 s) */
   if(reduce){ started = true; zeichnen(true); }
   else setTimeout(function(){ started = true; if(!lauf2){ lauf2 = true; requestAnimationFrame(folge); } }, 3400);
+
+  /* Licht folgt dem Mauszeiger im Einstieg (nur mit Maus) */
+  var le = d.getElementById('leuchte'), heroEl = d.querySelector('.hero');
+  if(le && heroEl && !reduce && matchMedia('(pointer:fine)').matches){
+    var tx = 0, ty = 0, lx = 0, ly = 0, lr = false;
+    function lf(){ lx += (tx - lx) * .12; ly += (ty - ly) * .12; le.style.transform = 'translate3d(' + lx.toFixed(1) + 'px,' + ly.toFixed(1) + 'px,0)'; if(Math.abs(tx - lx) + Math.abs(ty - ly) > .5) requestAnimationFrame(lf); else lr = false; }
+    heroEl.addEventListener('pointermove', function(e){ if(e.pointerType !== 'mouse') return; var r = heroEl.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; le.classList.add('an'); if(!lr){ lr = true; requestAnimationFrame(lf); } });
+    heroEl.addEventListener('pointerleave', function(){ le.classList.remove('an'); });
+  }
 
   /* Klebende Leiste (Handy) */
   var bar = d.getElementById('bar'), cta = d.querySelector('.hero .cta'), kon = d.getElementById('kontakt');
@@ -258,13 +277,17 @@
       vc.style.setProperty('--gx', (x * 100).toFixed(0) + '%'); vc.style.setProperty('--gy', (y * 100).toFixed(0) + '%');
       vc.style.setProperty('--go', '1'); folie.style.setProperty('--fx', ((x - .5) * 260) + '%');
     }
-    function ruhe(){ v3.classList.remove('aktiv'); ['--ry', '--rx', '--gx', '--gy', '--go', '--fx'].forEach(function(p){ vc.style.removeProperty(p); }); }
+    var rt2;
+    function ruhe(){ clearTimeout(rt2); v3.classList.remove('aktiv'); ['--ry', '--rx', '--gx', '--gy', '--go'].forEach(function(p){ vc.style.removeProperty(p); }); folie.style.removeProperty('--fx'); }
     v3.addEventListener('pointerenter', function(){ v3.classList.add('aktiv'); });
-    v3.addEventListener('pointermove', function(e){ v3.classList.add('aktiv'); neig(e); });
+    v3.addEventListener('pointermove', function(e){ clearTimeout(rt2); v3.classList.add('aktiv'); neig(e); });
     v3.addEventListener('pointerleave', ruhe);
     v3.addEventListener('pointercancel', ruhe);
-    v3.addEventListener('pointerup', function(e){ if(e.pointerType !== 'mouse') setTimeout(ruhe, 900); });
+    v3.addEventListener('pointerup', function(e){ if(e.pointerType !== 'mouse'){ clearTimeout(rt2); rt2 = setTimeout(ruhe, 900); } });
   }
+
+  /* Skript ist bis hierher fehlerfrei durchgelaufen: der Notausstieg im Kopf der Seite greift nicht */
+  d.documentElement.classList.add('ok');
 
   /* Öffnungszeiten: die Zeile von heute hervorheben (Berliner Zeit) */
   try{

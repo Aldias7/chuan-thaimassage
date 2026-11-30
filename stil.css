@@ -58,10 +58,18 @@ nav a:not(.btn):hover{text-decoration-color:currentColor}
   nav ul.open{transform:none;visibility:visible}
 }
 
+/* ohne Skript: Menü bleibt als Liste sichtbar */
+html:not(.js) .menu{display:none}
+html:not(.js) nav ul{position:static!important;transform:none!important;visibility:visible!important;flex-direction:row;flex-wrap:wrap;gap:14px;justify-content:flex-end}
+html:not(.js) nav ul a{font-size:1rem!important}
+
 /* Knöpfe */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.6em;background:var(--gold);color:var(--btn-ink);font:500 1.1rem/1 var(--f);text-decoration:none;border:2px solid var(--gold);cursor:pointer;transition:transform .35s var(--ease),background .35s,color .35s}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,244,205,.55) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s var(--ease)} /* Glanz beim Überfahren (Kundenwunsch: Mikrointeraktion) */
+.btn:hover::after,.btn:focus-visible::after{transform:translateX(120%)}
 .btn:hover{background:var(--gold-soft);border-color:var(--gold-soft);transform:translateY(-2px)}
-.btn:active{transform:none}
+.btn:active{transform:scale(.97)}
 .btn .nw{margin-left:.4em}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--gold)}
 .btn.ghost:hover{background:#c8963e26;border-color:var(--gold-soft);color:var(--ink)}

@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="schriften/newsreader.css">
 <link rel="stylesheet" href="stil.css">
 <link rel="stylesheet" href="start.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!document.documentElement.classList.contains('ok'))document.documentElement.classList.remove('js')},3500)</script>
 <!-- ENTWURF – juristisch nicht freigegeben (Rechtstexte: impressum.html, datenschutz.html). -->
 <!--
 OFFEN (Stand Fassung 4, 30.11.2026; ausführlich in OFFEN.md). Nichts davon steht auf der Seite:
@@ -34,7 +34,7 @@ OFFEN (Stand Fassung 4, 30.11.2026; ausführlich in OFFEN.md). Nichts davon steh
  - Gutscheine: Beträge, Gültigkeit, Einlösebedingungen unbekannt.
  - Anfahrt: Etage/Eingang, Haltestelle, Parkplätze unbekannt; Kartenansicht entfällt (nur Route-Knopf).
  - Kleinunternehmer ja/nein (Hinweis § 19 UStG in der Preisliste), USt-IdNr./W-IdNr. für das Impressum.
- - Postfach termine@chuan-thaimassage.de muss eingerichtet sein.
+ - Postfach kontakt@chuan-thaimassage.de muss eingerichtet sein.
  - Stimmungsbilder (bilder/stimmung/) sind KI-generierte Stillleben und zeigen nicht den Salon; echte Raumfotos gibt es noch nicht.
 -->
 </head>
@@ -59,6 +59,7 @@ OFFEN (Stand Fassung 4, 30.11.2026; ausführlich in OFFEN.md). Nichts davon steh
 <main id="inhalt">
   <section class="hero korn" aria-labelledby="titel">
     <div class="heroBild" aria-hidden="true"><img src="bilder/stimmung/stimmung-lotus-900.webp" srcset="bilder/stimmung/stimmung-lotus-900.webp 900w, bilder/stimmung/stimmung-lotus-1800.webp 1800w" sizes="100vw" width="1800" height="1012" alt="" decoding="async" fetchpriority="low"></div>
+    <div class="leuchte" id="leuchte" aria-hidden="true"></div>
     <canvas class="staub" id="staub-h" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="htext">
@@ -162,12 +163,12 @@ OFFEN (Stand Fassung 4, 30.11.2026; ausführlich in OFFEN.md). Nichts davon steh
         <div class="grp">
           <div class="grp-kopf" data-r>
             <svg class="zeichnung" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-              <path pathLength="1" style="--i:0" d="M52 112C40 112 36 101 38 89C40 75 46 66 47 56C48 46 58 42 66 47C74 52 73 64 71 76C69 90 68 112 52 112Z"/>
-              <path class="t" pathLength="1" style="--i:1" d="M45 29a7.5 7.5 0 1 0 .1 0Z"/>
-              <path class="t" pathLength="1" style="--i:2" d="M63 24a5.5 5.5 0 1 0 .1 0Z"/>
-              <path class="t" pathLength="1" style="--i:3" d="M76 30a4.5 4.5 0 1 0 .1 0Z"/>
-              <path class="t" pathLength="1" style="--i:4" d="M85 40a4 4 0 1 0 .1 0Z"/>
-              <path class="t" pathLength="1" style="--i:5" d="M90 52a3.4 3.4 0 1 0 .1 0Z"/>
+              <path pathLength="1" style="--i:0" d="M58 112C46 112 41 103 43 93C45 83 50 78 50 70C50 62 42 58 40 48C38 38 46 34 56 34C70 34 82 36 84 48C86 58 78 66 74 76C71 85 76 90 74 100C72 108 66 112 58 112Z"/>
+              <circle class="t" pathLength="1" style="--i:1" cx="47" cy="24" r="8"/>
+              <circle class="t" pathLength="1" style="--i:2" cx="62" cy="19" r="5.8"/>
+              <circle class="t" pathLength="1" style="--i:3" cx="74" cy="22" r="5"/>
+              <circle class="t" pathLength="1" style="--i:4" cx="82" cy="29" r="4.3"/>
+              <circle class="t" pathLength="1" style="--i:5" cx="87" cy="38" r="3.7"/>
             </svg>
             <h3>30 Minuten</h3>
           </div>
@@ -204,7 +205,7 @@ OFFEN (Stand Fassung 4, 30.11.2026; ausführlich in OFFEN.md). Nichts davon steh
       <div>
         <h2 id="h-gut" data-r>Gutscheine</h2>
         <div class="gut">
-          <p data-r style="margin-top:28px">Es gibt Geschenkgutscheine. Sie bestellen ihn telefonisch oder per WhatsApp, oder Sie bekommen ihn bei uns im Salon.</p>
+          <p data-r style="margin-top:28px">Es gibt Geschenkgutscheine. Sie bestellen einen Gutschein telefonisch oder per WhatsApp, oder Sie bekommen ihn bei uns im Salon.</p>
           <!-- OFFEN: Beträge, Gültigkeit und Einlösebedingungen nicht bekannt, nichts angenommen. Mit der Inhaberin klären (Gutscheinbedingungen, Preis vor Bestellung). -->
           <div class="chan" data-r>
             <a class="btn" href="tel:+491749082582" aria-label="Gutschein telefonisch bestellen, +49 174 9082582">Anrufen <span class="nw">+49 174 9082582</span></a>
@@ -249,7 +250,7 @@ OFFEN (Stand Fassung 4, 30.11.2026; ausführlich in OFFEN.md). Nichts davon steh
       </div>
       <div id="anfahrt" class="anf">
         <svg class="siegel" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-          <g class="ring" fill="currentColor"><path d="M60 2L65 8L60 14L55 8Z"/><path d="M60 106L65 112L60 118L55 112Z"/><path d="M2 60L8 55L14 60L8 65Z"/><path d="M106 60L112 55L118 60L112 65Z"/><path d="M19 19L25 19L25 25L19 25Z" transform="rotate(45 22 22)"/><path d="M95 19L101 19L101 25L95 25Z" transform="rotate(45 98 22)"/><path d="M19 95L25 95L25 101L19 101Z" transform="rotate(45 22 98)"/><path d="M95 95L101 95L101 101L95 101Z" transform="rotate(45 98 98)"/></g>
+          <g class="ring" fill="currentColor"><path d="M112.0 55.0L117.0 60.0L112.0 65.0L107.0 60.0Z"/><path d="M96.8 93.3L100.3 96.8L96.8 100.3L93.3 96.8Z"/><path d="M60.0 107.0L65.0 112.0L60.0 117.0L55.0 112.0Z"/><path d="M23.2 93.3L26.7 96.8L23.2 100.3L19.7 96.8Z"/><path d="M8.0 55.0L13.0 60.0L8.0 65.0L3.0 60.0Z"/><path d="M23.2 19.7L26.7 23.2L23.2 26.7L19.7 23.2Z"/><path d="M60.0 3.0L65.0 8.0L60.0 13.0L55.0 8.0Z"/><path d="M96.8 19.7L100.3 23.2L96.8 26.7L93.3 23.2Z"/></g>
           <path d="M60 30L90 60L60 90L30 60Z" fill="none" stroke="currentColor" stroke-width="2.4"/>
           <path d="M60 44L76 60L60 76L44 60Z" fill="currentColor"/>
           <circle cx="60" cy="60" r="4" fill="#f1e8da"/>
@@ -293,7 +294,7 @@ OFFEN (Stand Fassung 4, 30.11.2026; ausführlich in OFFEN.md). Nichts davon steh
         <a class="btn gross" id="ziel" href="tel:+491749082582">Anrufen <span class="nw">+49 174 9082582</span></a>
         <a class="btn gross ghost" href="https://wa.me/491749082582" rel="noopener">WhatsApp schreiben</a>
       </div>
-      <p class="kz" data-r>E-Mail: <span data-mail>termine@chuan-thaimassage.de</span></p>
+      <p class="kz" data-r>E-Mail: <span data-mail>kontakt@chuan-thaimassage.de</span></p>
       </div>
       <div class="tor" data-r><img src="bilder/stimmung/stimmung-orchidee-900.webp" srcset="bilder/stimmung/stimmung-orchidee-900.webp 900w, bilder/stimmung/stimmung-orchidee-1800.webp 1800w" sizes="300px" width="1800" height="1012" loading="lazy" decoding="async" style="object-position:68% 50%" alt="Orchidee und Frangipani-Blüten"></div>
     </div>

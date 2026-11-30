@@ -78,9 +78,9 @@ main{position:relative}
 .faden{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:visible}
 .faden svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .faden path.f{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:1}
-.faden .f-sch{stroke:#6b4410;stroke-width:5.5;opacity:.92}
-.faden .f-gl{stroke:var(--gold);stroke-width:14;opacity:.22} /* KUNDENWUNSCH: Leuchten, als breite blasse Linie (ohne Filter) */
-.faden .f-ker{stroke:var(--gold-hi);stroke-width:2.6}
+.faden .f-sch{stroke:#6b4410;stroke-width:4.4;opacity:.9}
+.faden .f-gl{stroke:var(--gold);stroke-width:12;opacity:.2} /* KUNDENWUNSCH: Leuchten, als breite blasse Linie (ohne Filter) */
+.faden .f-ker{stroke:var(--gold-hi);stroke-width:2.2}
 .faden .kopf-r{fill:var(--gold-soft);opacity:.3}
 .faden .kopf{fill:var(--gold-hi);stroke:#6b4410;stroke-width:2}
 .kn{transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0;transition:transform .8s cubic-bezier(.3,1.5,.5,1),opacity .4s}
@@ -101,8 +101,8 @@ h2{font-size:clamp(2.3rem,1.4rem + 3.2vw,4.2rem);max-width:14ch}
 .wz{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
 .wz>span{display:inline-block;transform:translateY(135%);transition:transform 1s var(--ease) calc(var(--i)*80ms)}
 .in .wz>span,.wortweise.in .wz>span{transform:none}
-.borte{position:absolute;left:0;right:0;top:30px;height:40px;overflow:hidden;pointer-events:none}
-.borte-i{position:absolute;left:0;top:0;height:100%;width:calc(100% + 320px);background:url(bilder/ornament.svg) repeat-x 0 50%/auto 100%;transform:translate3d(var(--bx,0px),0,0);opacity:.9}
+.borte{position:absolute;left:0;right:0;top:32px;height:34px;overflow:hidden;pointer-events:none}
+.borte-i{position:absolute;left:0;top:0;height:100%;width:calc(100% + 320px);background:url(bilder/ornament.svg) repeat-x 0 50%/auto 100%;transform:translate3d(var(--bx,0px),0,0);opacity:.8}
 .gut{margin-top:.2em}
 .geist{position:absolute;left:0;top:50%;font-size:clamp(9rem,30vw,28rem);line-height:.8;font-weight:500;letter-spacing:-.04em;color:rgba(200,150,62,.07);white-space:nowrap;pointer-events:none;user-select:none;transform:translate3d(var(--gx,0px),-50%,0)}
 
@@ -114,13 +114,13 @@ h2{font-size:clamp(2.3rem,1.4rem + 3.2vw,4.2rem);max-width:14ch}
 .karte .grp+.grp{margin-top:clamp(44px,5vw,72px)}
 .grp-kopf{display:flex;align-items:center;gap:18px;margin-bottom:12px}
 .grp h3{display:flex;align-items:center;font-style:italic;font-size:clamp(1.9rem,1.4rem + 1.7vw,2.7rem);line-height:1.05}
-.zeichnung{flex:none;width:clamp(68px,9vw,96px);height:auto;fill:none;stroke:var(--gold-deep);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.zeichnung{flex:none;width:clamp(78px,10vw,124px);height:auto;padding:8px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,150,62,.22),rgba(200,150,62,0));fill:none;stroke:var(--gold-deep);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .zeichnung .t{fill:rgba(200,150,62,.22);stroke:var(--gold-deep)}
-.zeichnung path,.zeichnung circle,.zeichnung ellipse{stroke-dasharray:1;stroke-dashoffset:1}
+.js .zeichnung path,.js .zeichnung circle,.js .zeichnung ellipse{stroke-dasharray:1;stroke-dashoffset:1}
 .zeichnung.an path,.zeichnung.an circle,.zeichnung.an ellipse{animation:zeichne 1.9s var(--ease) calc(var(--i,0)*.22s) forwards}
 @keyframes zeichne{to{stroke-dashoffset:0}}
-.zeichnung .t{fill-opacity:0;transition:fill-opacity 1s ease 1.6s}
-.zeichnung.an .t{fill-opacity:1}
+.js .zeichnung .t{fill-opacity:0;transition:fill-opacity 1s ease 1.6s}
+.js .zeichnung.an .t{fill-opacity:1}
 .grp ul{list-style:none}
 .grp li{position:relative;display:flex;align-items:baseline;gap:.7em;padding:15px 14px;margin:0 -14px;isolation:isolate;cursor:default;-webkit-tap-highlight-color:transparent}
 .grp li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(200,150,62,.34),rgba(200,150,62,.08));transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)} /* KUNDENWUNSCH: Preiszeilen reagieren deutlich */
@@ -270,3 +270,9 @@ footer .big.in .ch{animation:folie 2.6s var(--ease) .2s both}
   .lnk::after{display:none}
   .hero .cta .lnk{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1.5px}
 }
+/* Licht folgt dem Mauszeiger (nur PC mit Maus) */
+.leuchte{position:absolute;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;background:radial-gradient(closest-side,rgba(255,214,140,.2),rgba(255,214,140,0));opacity:0;transition:opacity .8s;pointer-events:none;z-index:0;will-change:transform} /* KUNDENWUNSCH: Leuchten */
+.leuchte.an{opacity:1}
+@media(prefers-reduced-motion:reduce){.leuchte{display:none}}
+/* Handy: die klebende Leiste bietet Anrufen/WhatsApp, deshalb keine doppelten Knöpfe im Preisabschnitt */
+@media(max-width:999px){.js .preise .intro .cta{display:none}}
