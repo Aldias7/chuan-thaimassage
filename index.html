@@ -40,7 +40,7 @@ main section.hero{position:relative;background:var(--bg);overflow:hidden;padding
 .hero .ort::before{display:none}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}
 .hero .cta .btn{flex:1 1 150px;max-width:230px}
-.hero .gruss{margin:10px 0 0;font-style:italic;font-size:1.2rem;line-height:1.5;color:var(--ink);max-width:40ch}
+.hero .gruss{margin:10px 0 0;font-style:italic;font-size:1.3rem;line-height:1.5;color:var(--ink);max-width:40ch}
 .hero .gruss span{display:block;margin-top:8px;font-style:normal;color:var(--gold-soft);font-size:1.05rem}
 /* Handy: Reihenfolge Überschrift, Ort, Knöpfe, dann der Rest */
 .htext h1{order:1}.htext .ort{order:2}.htext .cta{order:3}.htext .nutzen{order:4}.htext .gruss{order:5}
@@ -151,13 +151,13 @@ address strong{font-weight:500}
 /* Fragen */
 .faq-sec .wrap{display:grid;gap:36px;align-items:start}
 .faq{display:grid;gap:8px;max-width:720px}
-.faq details{background:var(--surface);transition:background .3s}
-.faq details:hover,.faq details[open]{background:#43361f}
+.faq details{background:#46391f;transition:background .3s}
+.faq details:hover,.faq details[open]{background:#54452a}
 .faq summary{cursor:pointer;list-style:none;padding:22px 24px;display:flex;justify-content:space-between;gap:20px;min-height:64px;align-items:center;font-size:1.35rem}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";color:var(--gold);font-size:1.8rem;transition:transform .4s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 24px 24px;color:var(--muted);max-width:60ch}
+.faq details p{padding:0 24px 24px;color:var(--ink);max-width:60ch}
 @media(min-width:1000px){.faq-sec .wrap{grid-template-columns:5fr 7fr;gap:clamp(48px,7vw,110px)}}
 
 /* Kontakt */
@@ -437,17 +437,16 @@ address strong{font-weight:500}
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
     var pr = d.getElementById('portal').getBoundingClientRect();
     var sx = pr.left + pr.width / 2 - mr.left, sy = pr.bottom - top - pr.height * .02;
-    var grenzen = [].map.call(d.querySelectorAll('[data-faden]'), function(e){ return e.getBoundingClientRect().top + w.scrollY - top; });
+    /* Der Faden bleibt im rechten Rand, mit sanfter Welle; er schneidet nie durch Text */
+    var amp = Math.max(0, Math.min(22, (W - wr.right + pad - 26) / 2 - 8));
     var dd = 'M' + sx + ' ' + sy + ' C' + sx + ' ' + (sy + 60) + ' ' + xr + ' ' + (sy + 50) + ' ' + xr + ' ' + (sy + 110);
-    var seite = 'r', y = sy + 110;
-    for(var i = 1; i < grenzen.length; i++){
-      var yk = grenzen[i], a = yk - 70, b = yk + 70, x0 = seite === 'r' ? xr : xl, x1 = seite === 'r' ? xl : xr;
-      if(a > y) dd += ' L' + x0 + ' ' + a;
-      dd += ' C' + x0 + ' ' + (a + 70) + ' ' + x1 + ' ' + (b - 70) + ' ' + x1 + ' ' + b;
-      seite = seite === 'r' ? 'l' : 'r'; y = b;
+    var y = sy + 110, rich = -1, ende = Math.max(y + 100, H - 24);
+    while(y < ende){
+      var yn = Math.min(ende, y + 360), x1 = xr + rich * amp;
+      dd += ' C' + xr + ' ' + (y + 120) + ' ' + x1 + ' ' + (yn - 120) + ' ' + x1 + ' ' + yn;
+      y = yn; rich = -rich;
+      if(y < ende){ var yn2 = Math.min(ende, y + 360); dd += ' C' + x1 + ' ' + (y + 120) + ' ' + xr + ' ' + (yn2 - 120) + ' ' + xr + ' ' + yn2; y = yn2; }
     }
-    var xe = seite === 'r' ? xr : xl;
-    dd += ' L' + xe + ' ' + Math.max(y, H - 24);
     zug.setAttribute('d', dd);
     len = zug.getTotalLength(); mainTop = top; letzteH = d.documentElement.scrollHeight;
     if(cssZeit && !reduce){
