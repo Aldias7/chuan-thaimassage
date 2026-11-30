@@ -82,7 +82,7 @@ html:not(.js) nav ul a{font-size:1rem!important}
 /* Fußzeile */
 footer.fuss{padding:60px 0 calc(34px + var(--bar));background:var(--bg)}
 footer .big{color:var(--gold);margin-bottom:36px}
-footer .big .ch{display:block;font-size:clamp(5rem,16vw,11rem);letter-spacing:-.04em;line-height:.9;font-weight:500}
+footer .big .ch{display:block;font-size:clamp(5rem,16vw,11rem);letter-spacing:-.04em;line-height:.9;font-weight:500;padding:.04em .1em .08em .1em;margin-left:-.1em}
 footer .big .zu{font-size:clamp(1.15rem,1rem + .8vw,1.6rem);margin-top:8px}
 footer ul{list-style:none;display:flex;gap:26px;flex-wrap:wrap;margin-bottom:18px}
 footer p{color:var(--muted);font-size:1.05rem;max-width:58ch}
