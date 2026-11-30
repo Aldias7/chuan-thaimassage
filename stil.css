@@ -1,0 +1,97 @@
+/* Chuan Thai- und Gesundheitsmassagen, Fassung 3: gemeinsame Gestaltung (Startseite, Impressum, Datenschutz).
+   Dunkelbraun als Bühne, warmer Papierton für helle Abschnitte, Gold sparsam.
+   Kontraste (Text auf Grund, WCAG AA mindestens 4,5:1):
+   --ink auf --bg, --muted auf --bg, --paper-ink auf --paper, --paper-muted auf --paper, --bg auf --gold (Knopf). */
+:root{
+  --bg:#2b2216; --surface:#382d1e; --ink:#f4eee2; --muted:#d0c3ab;
+  --paper:#f1e8da; --paper-ink:#2b2216; --paper-muted:#64533c;
+  --gold:#c8963e; --gold-deep:#7f560f; --gold-soft:#e6c47c; --btn-ink:#1f170c;
+  --cp:clamp(22px,5vw,72px);
+  --f:'Newsreader',Georgia,'Times New Roman',serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --bar:0px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:400 clamp(1.125rem,1.05rem + .3vw,1.3rem)/1.55 var(--f);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.paper :focus-visible{outline-color:var(--gold-deep)}
+::selection{background:var(--gold);color:var(--btn-ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip:auto;z-index:99;background:var(--gold);color:var(--btn-ink);padding:12px 18px}
+h1,h2,h3{text-wrap:balance;font-weight:400;letter-spacing:-.025em;line-height:1}
+p{max-width:46ch}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--cp)}
+.nw{white-space:nowrap}
+.paper{background:var(--paper);color:var(--paper-ink)}
+
+/* Raute: das Zeichen der Borte, als Aufzählung und Akzent */
+.dia::before{content:"";display:inline-block;width:.46em;height:.46em;margin-right:.55em;background:currentColor;transform:rotate(45deg) translateY(-.06em);flex:none}
+.dia-g::before{background:var(--gold)}
+.paper .dia-g::before{background:var(--gold-deep)}
+
+/* Webborte (eigene Grafik): steht ruhig als Leitmotiv */
+.orn{height:62px;background:url(bilder/ornament.svg) repeat-x center/auto 62px;opacity:.95}
+.orn.klein{height:36px;background-size:auto 36px}
+
+/* Kopfzeile: voll deckend */
+header.kopf{position:sticky;top:0;z-index:20;background:var(--bg)}
+header.kopf .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:12px}
+.brand{display:flex;flex-direction:column;letter-spacing:-.02em;text-decoration:none;font-weight:500;line-height:1}
+.brand .ch{font-size:2.3rem;line-height:.95}
+.zu{display:block;font-weight:400;letter-spacing:.01em;line-height:1.25}
+.brand .zu{font-size:.82rem;margin-top:3px}
+nav ul{display:flex;gap:clamp(18px,2vw,34px);list-style:none;align-items:center}
+nav a{text-decoration:none;font-size:1.05rem;white-space:nowrap}
+nav a:not(.btn){text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.35em;text-decoration-thickness:1.5px;transition:text-decoration-color .3s}
+nav a:not(.btn):hover{text-decoration-color:currentColor}
+.menu{display:none;background:none;border:0;color:var(--ink);font:500 1.05rem var(--f);min-height:44px;padding:0 4px;cursor:pointer}
+.back{font-size:1.05rem}
+/* ein einziger Umbruch für Menü, Einstieg und klebende Leiste: 1000 px */
+@media(max-width:999px){
+  .menu{display:block;position:relative;z-index:30}
+  nav ul{position:fixed;inset:0;background:var(--bg);flex-direction:column;justify-content:center;gap:26px;transform:translateY(-100%);transition:transform .5s var(--ease);visibility:hidden}
+  nav ul a{font-size:2.1rem}
+  nav ul.open{transform:none;visibility:visible}
+}
+
+/* Knöpfe */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 1.6em;background:var(--gold);color:var(--btn-ink);font:500 1.1rem/1 var(--f);text-decoration:none;border:2px solid var(--gold);cursor:pointer;transition:transform .35s var(--ease),background .35s,color .35s}
+.btn:hover{background:var(--gold-soft);border-color:var(--gold-soft);transform:translateY(-2px)}
+.btn:active{transform:none}
+.btn .nw{margin-left:.4em}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--gold)}
+.btn.ghost:hover{background:#c8963e26;border-color:var(--gold-soft);color:var(--ink)}
+.paper .btn{background:var(--paper-ink);border-color:var(--paper-ink);color:var(--paper)}
+.paper .btn:hover{background:#000;border-color:#000}
+.paper .btn.ghost{background:transparent;color:var(--paper-ink);border-color:var(--paper-ink)}
+.paper .btn.ghost:hover{background:#2b22161a}
+.btn.gross{min-height:66px;font-size:1.3rem;padding:0 2em}
+
+/* Fußzeile */
+footer.fuss{padding:60px 0 calc(34px + var(--bar));background:var(--bg)}
+footer .big{color:var(--gold);margin-bottom:36px}
+footer .big .ch{display:block;font-size:clamp(5rem,16vw,11rem);letter-spacing:-.04em;line-height:.9;font-weight:500}
+footer .big .zu{font-size:clamp(1.15rem,1rem + .8vw,1.6rem);margin-top:8px}
+footer ul{list-style:none;display:flex;gap:26px;flex-wrap:wrap;margin-bottom:18px}
+footer p{color:var(--muted);font-size:1.05rem;max-width:58ch}
+footer p+p{margin-top:12px}
+
+/* Rechtstexte (Impressum, Datenschutz) im gleichen Stil */
+.recht{padding:clamp(48px,7vw,96px) 0 clamp(64px,8vw,110px)}
+.recht .wrap{max-width:62rem}
+.recht h1{font-size:clamp(2.4rem,1.6rem + 3vw,3.8rem);line-height:1.05;margin-bottom:.6em}
+.recht h2{font-weight:500;font-size:clamp(1.4rem,1.2rem + .8vw,1.75rem);letter-spacing:-.01em;line-height:1.2;margin:1.8em 0 .5em;color:var(--gold-deep);max-width:none}
+.recht p,.recht li{max-width:64ch;overflow-wrap:break-word}
+.recht p+p{margin-top:.8em}
+.recht a{color:var(--gold-deep)}
+.recht .draft{margin-top:2.4em;font-size:.95rem;color:var(--paper-muted);padding-top:1em;border-top:2px dotted #7f560f66}
+.marker{border-bottom:2px dashed var(--gold-deep);padding:0 .2em}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.01ms!important;animation:none!important}
+}
