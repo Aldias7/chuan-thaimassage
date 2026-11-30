@@ -27,6 +27,7 @@ h2{font-weight:500;font-size:clamp(1.4rem,1.2rem + .8vw,1.75rem);letter-spacing:
 p,li{max-width:64ch;overflow-wrap:break-word}
 p+p{margin-top:.8em}
 .draft{margin-top:2.4em;font-size:.95rem;color:var(--muted);border-top:1px solid #bda38b44;padding-top:1em}
+.marker{background:#fff3a0;color:#000;padding:0 .35em}
 footer{padding:30px var(--cp) 40px;border-top:1px solid #bda38b44;color:var(--muted);font-size:1rem}
 footer ul{list-style:none;display:flex;gap:26px;flex-wrap:wrap;margin:0 0 12px}
 footer a{color:var(--ink)}
@@ -53,10 +54,10 @@ Deutschland
 
 <h2>Kontakt</h2>
 <p>
-Telefon: [Telefon]<br>
-E-Mail: [E-Mail]
+Telefon: <a href="tel:+491749082582">+49 174 9082582</a><br>
+E-Mail: <span data-mail class="marker">[E-Mail ungeklärt]</span>
 </p>
-<!-- OFFEN: Telefon und E-Mail sind unbekannt. § 5 Abs. 1 Nr. 2 DDG verlangt die E-Mail-Adresse und einen zweiten schnellen Kontaktweg. Vor dem Livegang eintragen. -->
+<!-- OFFEN: Telefon eingetragen (Visitenkarte 29.11.2026). E-Mail ungeklärt: Karte nennt gmail.de, vermutlich gmail.com, nicht geraten. § 5 Abs. 1 Nr. 2 DDG verlangt die E-Mail-Adresse (Wert in kontakt.js eintragen). Telefon/WhatsApp reichen als zweiter Kontaktweg, die E-Mail bleibt Pflicht. -->
 
 <h2>Umsatzsteuer</h2>
 <p>[Umsatzsteuer-Identifikationsnummer nach § 27a UStG oder Wirtschafts-Identifikationsnummer, falls vorhanden. Wenn keine zugeteilt ist, diesen Abschnitt streichen.]</p>
@@ -75,5 +76,6 @@ E-Mail: [E-Mail]
 <ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul>
 <p>© Chuan Thai- und Gesundheitsmassagen</p>
 </footer>
+<script src="kontakt.js"></script>
 </body>
 </html>
