@@ -1,10 +1,10 @@
 /* Kontaktdaten, die auf mehreren Seiten vorkommen (index, impressum, datenschutz).
    E-Mail-Adresse: EINE Stelle, nämlich diese Variable.
-   OFFEN (30.11.2026): Die Visitenkarte nennt "chuan-thaimassage@gmail.de". Das ist vermutlich ein
-   Tippfehler für .com, aber NICHT geraten. Erst eintragen, wenn die Inhaberin die Adresse bestätigt hat.
-   Solange der Wert leer ist, zeigen alle Seiten den gelben Marker "[E-Mail ungeklärt]". */
+   30.11.2026: Adresse von Aldias vorgegeben (termine@chuan-thaimassage.de, er sprach sie ein; Domain chuan-thaimassage.de).
+   Die frühere Angabe auf der Visitenkarte ("chuan-thaimassage@gmail.de") ist damit überholt.
+   OFFEN: Postfach muss bei IONOS (oder wo die Domain liegt) eingerichtet sein, sonst läuft die Mail ins Leere. */
 (function(){
-  var MAIL = '';
+  var MAIL = 'termine@chuan-thaimassage.de';
   if(!MAIL) return;
   document.querySelectorAll('[data-mail]').forEach(function(n){
     var a = document.createElement('a');

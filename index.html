@@ -12,48 +12,59 @@
 <meta property="og:locale" content="de_DE">
 <meta name="theme-color" content="#2b2216">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232b2216'/%3E%3Cpath d='M32 12 48 34H16z M32 52 16 34h32z' fill='%23bda38b'/%3E%3C/svg%3E">
+<link rel="preload" href="schriften/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="schriften/newsreader.css">
+<script>document.documentElement.classList.add('js')</script>
+<!-- ENTWURF – juristisch nicht freigegeben (Rechtstexte: impressum.html, datenschutz.html). -->
 <!-- LADENNAME: „Chuan Thai- und Gesundheitsmassagen“, Kurzform „Chuan“. Zentral in den Konstanten LADENNAME/LADENVOLL ganz unten im Skript, dazu <title> und die Wortmarken (Kopfzeile, Gutschein, Fußzeile). -->
+<!-- IDEE (Gestaltung): Die gewebte Borte (Rauten) aus den eigenen Zeichnungen zieht sich als Faden durch die Seite: Rauten als Aufzählungszeichen, wandernde Borte zwischen den Abschnitten, Torbogen aus der Bühne als Bildform. Bühne links bleibt stehen, rechts läuft die Spalte. -->
 <style>
 :root{
   --bg:#2b2216; --surface:#382d1e; --ink:#ebe9e3; --muted:#b9ad9a;
-  --tan:#bda38b; --tan-ink:#1f170c; --tan-soft:#c9b29b;
+  --tan:#bda38b; --tan-ink:#1f170c; --tan-soft:#c9b29b; --gold:#c8963e;
   --cp:clamp(24px,5.2vw,76px);
   --f:'Newsreader',Georgia,'Times New Roman',serif;
   --ease:cubic-bezier(.2,.7,.2,1);
+  --bar:0px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
 body{background:var(--bg);color:var(--ink);font:400 clamp(1.125rem,1.05rem + .3vw,1.3rem)/1.55 var(--f);overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--tan);outline-offset:3px}
 ::selection{background:var(--tan);color:var(--tan-ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr:focus{position:fixed;left:12px;top:12px;width:auto;height:auto;clip:auto;z-index:99;background:var(--tan);color:var(--tan-ink);padding:12px 18px}
 h1,h2,h3{text-wrap:balance;font-weight:400;letter-spacing:-.025em;line-height:1}
-h1{font-size:clamp(3rem,1.6rem + 4.4vw,5.6rem);max-width:12ch}
-h2{font-size:clamp(2.3rem,1.5rem + 3vw,4rem);max-width:14ch}
-#h-beh{max-width:20ch;font-size:clamp(2.1rem,1.3rem + 2.6vw,3.5rem)}
+h1{font-size:clamp(2.6rem,1rem + 3.9vw,5rem)}
+h2{font-size:clamp(2.4rem,1.5rem + 3.2vw,4.4rem);max-width:14ch}
+#h-beh{max-width:16ch}
 p{max-width:46ch}
 .col section{padding:clamp(84px,11vw,150px) var(--cp)}
 .col .field{background:var(--tan);color:var(--tan-ink)}
 .col .field ::selection{background:var(--tan-ink);color:var(--tan)}
 .col .field :focus-visible{outline-color:var(--tan-ink)}
 
-/* Webborte (eigene Grafik) */
-.orn{height:62px;background:url(bilder/ornament.svg) space no-repeat left center/auto 62px;opacity:.95}
+/* Raute: das Zeichen der Borte, als Aufzählung und Akzent */
+.dia::before{content:"";display:inline-block;width:.46em;height:.46em;margin-right:.55em;background:currentColor;transform:rotate(45deg) translateY(-.06em);flex:none}
+.dia-g::before{background:var(--gold)}
+
+/* Webborte (eigene Grafik), wandert langsam */
+.orn{position:relative;height:62px;overflow:hidden;opacity:.95}
+.orn::before{content:"";position:absolute;left:0;top:0;height:62px;width:calc(100% + 248px);background:url(bilder/ornament.svg) repeat-x 0 0/auto 62px;animation:drift 60s linear infinite;will-change:transform}
 .col .orn{margin:0 var(--cp) clamp(44px,5vw,76px)}
 .field .orn{filter:brightness(.45) saturate(.9)}
-@keyframes rise{from{opacity:0;transform:translateY(.12em)}}
+@keyframes drift{to{transform:translateX(-248px)}}
+@keyframes rise{from{opacity:0;transform:translateY(.16em)}}
 .hero h1{animation:rise 1.3s var(--ease) .1s both}
 
 /* Zwei Spalten */
 .split{display:grid;grid-template-columns:1fr}
-.stage{position:relative;height:64svh;min-height:380px;background:var(--surface);overflow:hidden}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s var(--ease),transform 9s var(--ease);transform:scale(1.07)}
+.stage{position:relative;height:58svh;min-height:380px;background:var(--surface);overflow:hidden}
+.stage img{position:absolute;left:0;top:-5%;width:100%;height:110%;object-fit:cover;opacity:0;transition:opacity 1.4s var(--ease),transform 9s var(--ease);transform:scale(1.07);translate:0 calc(var(--p,0) * -4%)}
 .stage img.on{opacity:1;transform:scale(1)}
 .stage img:first-child{opacity:1}
-.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#2b221600 70%,#2b221655)}
 @media(min-width:900px){
   .split{grid-template-columns:46fr 54fr}
   .stage{position:sticky;top:0;height:100svh;min-height:0}
@@ -82,89 +93,129 @@ nav a:not(.btn):hover{text-decoration-color:currentColor}
   nav ul a{font-size:2.1rem}
   nav ul.open{transform:none;visibility:visible}
 }
-.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 1.6em;background:var(--tan);color:var(--tan-ink);font:500 1.05rem/1 var(--f);text-decoration:none;border:0;cursor:pointer;transition:transform .35s var(--ease),background .35s}
-.btn:hover{background:#d2bba4;transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 1.7em;background:var(--tan);color:var(--tan-ink);font:500 1.1rem/1 var(--f);text-decoration:none;border:0;cursor:pointer;transition:transform .35s var(--ease),background .35s}
+.btn:hover{background:#d6c1ab;transform:translateY(-2px)}
 .btn:active{transform:none}
 .btn .nw{margin-left:.4em}
 .btn.dark{background:var(--tan-ink);color:var(--tan)}
 .btn.dark:hover{background:#000}
-.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #ece7db66}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid #ece7db66}
 .btn.ghost:hover{background:#ffffff14}
+.field .btn.ghost{color:var(--tan-ink);border-color:var(--tan-ink)}
+.field .btn.ghost:hover{background:#0000001a}
 
 /* Hero in der Spalte */
-.hero{min-height:calc(100svh - 74px);display:flex;flex-direction:column;justify-content:center;gap:30px}
-@media(max-width:899px){.hero{min-height:0}}
+.hero{min-height:calc(100svh - 74px);display:flex;flex-direction:column;justify-content:center;gap:32px}
+@media(max-width:899px){.hero{min-height:0;padding-top:48px!important}}
 .hero .lead{font-size:clamp(1.3rem,1.1rem + .8vw,1.7rem);line-height:1.35;max-width:36ch}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero h1{max-width:13ch}
-.facts{display:grid;gap:6px;color:var(--muted);margin-top:14px}
-.facts li{list-style:none}
-.facts li::before{content:"\2013\00a0"}
+.facts{display:grid;gap:8px;color:var(--muted);margin-top:14px}
+.facts li{list-style:none;display:flex;align-items:baseline}
+.facts li::before{content:"";width:.4em;height:.4em;margin-right:.7em;background:var(--gold);transform:rotate(45deg);flex:none;position:relative;top:-.12em}
 
 /* Behandlungen: die Preisliste, nach Dauer gegliedert */
-.preise{display:grid;gap:clamp(40px,5vw,64px);margin-top:44px}
-.grp h3{font-size:clamp(1.9rem,1.4rem + 1.6vw,2.7rem);letter-spacing:-.02em;line-height:1.05;margin-bottom:14px}
-.grp ul{list-style:none;display:grid;gap:4px}
-.grp li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:baseline;padding:18px 22px;background:#00000014}
-.grp .nm{font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);line-height:1.25;overflow-wrap:anywhere;hyphens:auto}
-.grp .zus{display:block;font-size:1.05rem;opacity:.85}
-.grp .pr{font-size:clamp(1.4rem,1.2rem + .8vw,1.8rem);white-space:nowrap;font-variant-numeric:tabular-nums}
-.note{margin-top:30px;font-size:1rem;opacity:.85}
+.preise{display:grid;gap:clamp(44px,5vw,70px);margin-top:52px}
+.grp h3{display:flex;align-items:center;font-size:clamp(2.2rem,1.5rem + 2.2vw,3.4rem);letter-spacing:-.025em;line-height:1.02;margin-bottom:18px}
+.grp h3::before{content:"";width:.34em;height:.34em;margin-right:.5em;background:var(--tan-ink);transform:rotate(45deg);flex:none}
+.grp ul{list-style:none;display:grid;gap:6px}
+.grp li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:baseline;padding:22px 26px;background:#0000001a;transition:background .35s var(--ease),transform .45s var(--ease)}
+.grp .nm{font-size:clamp(1.3rem,1.1rem + .6vw,1.55rem);line-height:1.25;overflow-wrap:anywhere;hyphens:auto}
+.grp .pr{font-size:clamp(1.9rem,1.5rem + 1.4vw,2.7rem);font-weight:500;letter-spacing:-.02em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;transition:transform .45s var(--ease)}
+@media(hover:hover){
+  .grp li:hover{background:#00000030;transform:translateX(8px)}
+  .grp li:hover .pr{transform:translateX(-6px)}
+}
+.note{margin-top:34px;font-size:1.1rem}
 .marker{background:#fff3a0;color:#000;padding:0 .35em;font-style:normal}
 
 /* Über uns */
-.about blockquote{font-size:clamp(1.9rem,1.3rem + 2.4vw,3.2rem);line-height:1.12;letter-spacing:-.02em;font-style:italic;max-width:19ch;margin-bottom:40px}
+.about blockquote{font-size:clamp(2.1rem,1.3rem + 2.8vw,3.6rem);line-height:1.1;letter-spacing:-.02em;font-style:italic;max-width:17ch;margin-bottom:44px}
 .about p+p{margin-top:18px}
 .sign{margin-top:30px;font-style:italic;color:var(--muted)}
 .mfig img{width:100%;aspect-ratio:2/3;object-fit:cover}
-.chuan{margin:44px 0 0;max-width:340px;background:var(--surface);padding:10px;box-shadow:0 0 0 1px #bda38b66,0 28px 50px -30px #000b}
-.chuan img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:42% 22%}
+.chuan{margin:48px 0 0;max-width:340px;background:var(--surface);padding:10px;overflow:hidden}
+.chuan img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:42% 22%;transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.chuan.in img{transform:none}
 .chuan figcaption{padding:14px 4px 6px;font-style:italic;color:var(--tan-soft);font-size:1.1rem}
 .mfig{margin-top:36px}
 
-/* Galerie */
-.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:44px;align-items:start}
+/* Galerie: Torbogen als Bildform (aus der Bühne) */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;align-items:start}
 .gal figure{overflow:hidden}
 .gal img{width:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .gal figure:hover img{transform:scale(1.05)}
+.gal .t{border-radius:999px 999px 0 0}
 .gal .t img{aspect-ratio:2/3}.gal .w{grid-column:1/3}.gal .w img{aspect-ratio:3/2}
 .gal .o{align-self:center}.gal .o img{aspect-ratio:3/2}
 
+/* Gutscheine */
+.gut{display:grid;gap:44px;margin-top:48px}
+.voucher{position:relative;background:var(--tan);color:var(--tan-ink);padding:0 0 34px;max-width:520px;overflow:hidden;rotate:-1.6deg;transition:rotate .8s var(--ease)}
+.voucher .orn{margin:0 0 26px;filter:brightness(.5) saturate(.9)}
+.voucher h3{font-size:clamp(2.2rem,1.6rem + 2.4vw,3.4rem);padding:0 30px;max-width:none}
+.voucher .vn{padding:0 30px;margin-top:10px;font-size:1.2rem;font-style:italic}
+.voucher .vw{padding:0 30px;margin-top:34px;font-size:1.1rem}
+@media(hover:hover){.voucher:hover{rotate:0deg}}
+.gut p+p{margin-top:16px}
+.gut .chan{margin:30px 0 0}
+
 /* Zeiten und Anfahrt */
-.hours{width:100%;max-width:480px;border-collapse:collapse;margin-top:34px}
-.hours th,.hours td{padding:14px 16px;text-align:left;font-weight:400}
+.hours{width:100%;max-width:520px;border-collapse:collapse;margin-top:38px}
+.hours th,.hours td{padding:16px 18px;text-align:left;font-weight:400}
 .hours td{text-align:right}
 .hours tr:nth-child(odd){background:var(--surface)}
+.hours tr.heute{background:var(--tan);color:var(--tan-ink)}
+.hours .tag{display:inline-block;margin-left:.7em;font-size:.95rem;font-style:italic}
+.hours td{white-space:nowrap}
+@media(max-width:520px){.hours th,.hours td{padding:15px 12px;font-size:1.05rem}.hours .tag{display:block;margin:0}}
+.nur-termin{margin-top:22px;padding:20px 24px;background:var(--surface);max-width:520px}
 .map{margin-top:44px;aspect-ratio:16/10;max-width:640px;position:relative;background:var(--surface);overflow:hidden}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .map span{position:absolute;left:16px;bottom:14px;background:var(--bg);padding:8px 14px;font-size:1rem}
-address{font-style:normal;margin-top:26px;font-size:1.2rem}
-.hours-wrap{display:grid;gap:110px}
+address{font-style:normal;margin-top:26px;font-size:1.25rem}
+.hours-wrap{display:grid;gap:120px}
 
 /* Fragen */
-.faq{margin-top:34px;display:grid;gap:8px;max-width:640px}
-.faq details{background:var(--surface)}
-.faq summary{cursor:pointer;list-style:none;padding:20px 22px;display:flex;justify-content:space-between;gap:20px;min-height:62px;align-items:center;font-size:1.3rem}
+.faq{margin-top:38px;display:grid;gap:8px;max-width:640px}
+.faq details{background:var(--surface);transition:background .3s}
+.faq details:hover,.faq details[open]{background:#43361f}
+.faq summary{cursor:pointer;list-style:none;padding:22px 24px;display:flex;justify-content:space-between;gap:20px;min-height:64px;align-items:center;font-size:1.35rem}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--tan);font-size:1.6rem;transition:transform .4s var(--ease)}
+.faq summary::after{content:"+";color:var(--tan);font-size:1.8rem;transition:transform .4s var(--ease)}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 22px 22px;color:var(--muted)}
+.faq details p{padding:0 24px 24px;color:var(--muted)}
 
 /* Kontakt */
-.chan{display:flex;gap:12px;flex-wrap:wrap;margin:34px 0}
-footer{padding:60px var(--cp) 34px;background:var(--bg)}
+.chan{display:flex;gap:12px;flex-wrap:wrap;margin:36px 0}
+.kontakt h2{max-width:12ch}
+footer{padding:60px var(--cp) calc(34px + var(--bar));background:var(--bg)}
 footer .big{color:var(--tan);margin-bottom:40px}
 footer .big .ch{display:block;font-size:clamp(5rem,16vw,11rem);letter-spacing:-.04em;line-height:.9}
 footer .big .zu{font-size:clamp(1.15rem,1rem + .8vw,1.6rem);margin-top:8px}
 footer ul{list-style:none;display:flex;gap:26px;flex-wrap:wrap;margin-bottom:22px}
 footer p{color:var(--muted);font-size:1.02rem;max-width:56ch}
 
-.js [data-r]{opacity:0;transform:translateY(26px)}
+/* Klebende Leiste (nur Handy): Anrufen / WhatsApp */
+.bar{display:none}
+@media(max-width:899px){
+  :root{--bar:calc(76px + env(safe-area-inset-bottom,0px))}
+  .bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:#2b2216f5;transition:transform .5s var(--ease),visibility .5s}
+  .bar .btn{flex:1;justify-content:center;padding:0 1em;min-height:54px}
+  .bar.off{transform:translateY(110%);visibility:hidden}
+}
+
+/* Einblenden: Elemente, die nur mit Skript versteckt werden */
+.js [data-r]{opacity:0;transform:translateY(28px)}
 .js [data-r].in{opacity:1;transform:none;transition:opacity 1s var(--ease) var(--d,0ms),transform 1s var(--ease) var(--d,0ms)}
+.js .grp li[data-r].in{transition:opacity 1s var(--ease) var(--d,0ms),transform 1s var(--ease) var(--d,0ms),background .35s var(--ease)}
+.js .gal .t[data-r],.js .gal .w[data-r],.js .gal .o[data-r]{transform:translateY(40px)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js [data-r]{opacity:1;transform:none}
-  .stage img{transform:none}
+  .stage img{transform:none;translate:none}
+  .orn::before{animation:none}
+  .chuan img{transform:none}
+  .voucher{rotate:none}
   *{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
 </style>
@@ -195,12 +246,13 @@ footer p{color:var(--muted);font-size:1.02rem;max-width:56ch}
 
     <main id="inhalt">
       <section class="hero" data-img="0" aria-labelledby="titel">
-        <h1 id="titel" data-r>Thai-Massage in Eisen&shy;hütten&shy;stadt</h1>
+        <h1 id="titel" data-r>Thai-Massage in <span class="nw">Eisenhüttenstadt</span></h1>
         <p class="lead" data-r style="--d:80ms">Ich bin Chuanrak und heiße Sie in meinem Salon „Herzlich Willkommen“ und wünsche Ihnen einen angenehmen Aufenthalt bei einer wohltuenden Massage.</p>
         <div class="cta" data-r style="--d:160ms">
           <a class="btn" href="#kontakt">Termin vereinbaren</a>
           <a class="btn ghost" href="#behandlungen">Preise</a>
         </div>
+        <!-- UNGEPRÜFT (alte Aussagen, nicht ausgebaut): „von Hand, nicht vom Band“, „frische Wäsche“, „Tee zum Ankommen“. Mit der Inhaberin abgleichen, sonst streichen. -->
         <ul class="facts" data-r style="--d:220ms">
           <li>Thai-Massage von Hand, nicht vom Band</li>
           <li>Ruhige Räume, frische Wäsche, Tee zum Ankommen</li>
@@ -213,32 +265,32 @@ footer p{color:var(--muted);font-size:1.02rem;max-width:56ch}
         <!-- PREISE: laut Preisliste_20261129.xls (Mail des Vaters vom 29.11.2026), vom Betreiber der Seite aus der Vorschau abgelesen, Excel nicht selbst gegengelesen. Alle Zahlen bitte mit der Inhaberin abgleichen.
              OFFEN: Kleinunternehmer ja/nein? Falls ja, Hinweis nach § 19 UStG in die Preisliste (siehe ERGAENZUNG-LADEN.md Nr. 1); sonst Preise ohne Zusatz. Nichts angenommen. -->
         <div class="preise">
-          <div class="grp" data-r>
-            <h3>1 Stunde</h3>
+          <div class="grp">
+            <h3 data-r>1 Stunde</h3>
             <ul>
-              <li><span class="nm">Traditionelle Thaimassage</span><span class="pr">50,00 €</span></li>
-              <li><span class="nm">Aroma-Öl-Massage</span><span class="pr">55,00 €</span></li>
-              <li><span class="nm">Traditionelle Thaimassage inklusive Aroma-Öl-Massage</span><span class="pr">60,00 €</span></li>
+              <li data-r><span class="nm">Traditionelle Thaimassage</span><span class="pr">50,00 €</span></li>
+              <li data-r><span class="nm">Aroma-Öl-Massage</span><span class="pr">55,00 €</span></li>
+              <li data-r><span class="nm">Traditionelle Thaimassage inklusive Aroma-Öl-Massage</span><span class="pr">60,00 €</span></li>
             </ul>
           </div>
-          <div class="grp" data-r>
-            <h3>40 Minuten</h3>
+          <div class="grp">
+            <h3 data-r>40 Minuten</h3>
             <ul>
-              <!-- MARKER HEILAUSSAGE: „gegen Bürosyndrom“ steht so in der Vorlage. „gegen …“ verspricht Linderung von Beschwerden (HWG § 1 Abs. 1 Nr. 2, § 3; HeilprG § 1), „Bürosyndrom“ klingt nach Krankheitsbild. Nicht geändert, nur markiert. Vorschlag harmlos: „Kopf-, Hals-, Schultermassage“ ohne Klammer, oder „für Schreibtischtäter“ bzw. „nach langem Sitzen“ (letzteres bleibt Auslegungssache). Entscheidung Aldias/Inhaberin. -->
-              <li><span class="nm">Kopf-, Hals-, Schultermassage<span class="zus">(gegen Bürosyndrom)</span></span><span class="pr">40,00 €</span></li>
+              <!-- ENTSCHIEDEN (Ainz, 30.11.2026): Zusatz „(gegen Bürosyndrom)“ von der Website entfernt (Heilversprechen, HWG § 1/§ 3, HeilprG § 1). Die Preisliste der Inhaberin enthält ihn weiter; Rücksprache mit ihr offen. -->
+              <li data-r><span class="nm">Kopf-, Hals-, Schultermassage</span><span class="pr">40,00 €</span></li>
             </ul>
           </div>
-          <div class="grp" data-r>
-            <h3>30 Minuten</h3>
+          <div class="grp">
+            <h3 data-r>30 Minuten</h3>
             <ul>
-              <li><span class="nm">Rückenmassage</span><span class="pr">35,00 €</span></li>
-              <li><span class="nm">Fußmassage</span><span class="pr">35,00 €</span></li>
+              <li data-r><span class="nm">Rückenmassage</span><span class="pr">35,00 €</span></li>
+              <li data-r><span class="nm">Fußmassage</span><span class="pr">35,00 €</span></li>
             </ul>
           </div>
-          <div class="grp" data-r>
-            <h3>10 Minuten</h3>
+          <div class="grp">
+            <h3 data-r>10 Minuten</h3>
             <ul>
-              <li><span class="nm">Gesichtsmassage</span><span class="pr">10,00 €</span></li>
+              <li data-r><span class="nm">Gesichtsmassage</span><span class="pr">10,00 €</span></li>
             </ul>
           </div>
         </div>
@@ -266,20 +318,40 @@ footer p{color:var(--muted);font-size:1.02rem;max-width:56ch}
         </div>
       </section>
 
-      <!-- GUTSCHEIN-Abschnitt entfernt (30.11.2026): Gutscheine stehen weder in Preisliste noch auf der Visitenkarte und liefen über das gestrichene Formular. Bei Bedarf aus Git (717b47b) holen, wenn die Inhaberin Gutscheine anbietet. -->
-      <section id="zeiten" data-img="2" aria-labelledby="h-zeiten">
+      <section id="gutscheine" data-img="2" aria-labelledby="h-gut" style="padding-top:0">
+        <h2 id="h-gut" data-r>Gutscheine</h2>
+        <div class="gut">
+          <div>
+            <p data-r>Es gibt Geschenkgutscheine. Sie bestellen ihn telefonisch oder per WhatsApp, oder Sie bekommen ihn bei uns im Salon.</p>
+            <!-- OFFEN: Beträge, Gültigkeit und Einlösebedingungen nicht bekannt, nichts angenommen. Mit der Inhaberin klären (Gutscheinbedingungen, Preis vor Bestellung). -->
+            <p data-r><span class="marker">[Beträge und Gültigkeit: mit der Inhaberin klären]</span></p>
+            <div class="chan" data-r>
+              <a class="btn" href="tel:+491749082582" aria-label="Gutschein telefonisch bestellen, +49 174 9082582">Anrufen <span class="nw">+49 174 9082582</span></a>
+              <a class="btn ghost" href="https://wa.me/491749082582?text=Guten%20Tag%2C%20ich%20m%C3%B6chte%20gern%20einen%20Gutschein%20bestellen." rel="noopener">Per WhatsApp</a>
+            </div>
+          </div>
+          <div class="voucher" data-r role="img" aria-label="Abbildung eines Geschenkgutscheins (Platzhalter)">
+            <div class="orn" aria-hidden="true"></div>
+            <h3>Geschenkgutschein</h3>
+            <p class="vn"><span data-name>Chuan</span> Thai- und Gesundheitsmassagen</p>
+            <p class="vw">Wert: <span class="marker">[Betrag]</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="zeiten" data-img="1" aria-labelledby="h-zeiten" style="padding-top:0">
         <div class="hours-wrap">
           <div>
             <h2 id="h-zeiten" data-r>Öffnungszeiten</h2>
             <table class="hours" data-r>
               <caption class="sr">Öffnungszeiten</caption>
               <tbody>
-                <tr><th scope="row">Montag bis Freitag</th><td>09:00 bis 15:00 Uhr</td></tr>
-                <tr><th scope="row">Samstag</th><td>nach Vereinbarung</td></tr>
-                <tr><th scope="row">Sonntag</th><td>nach Vereinbarung</td></tr>
+                <tr data-wt="1,2,3,4,5"><th scope="row">Montag bis Freitag</th><td>09:00 bis 15:00 Uhr</td></tr>
+                <tr data-wt="6"><th scope="row">Samstag</th><td>nach Vereinbarung</td></tr>
+                <tr data-wt="0"><th scope="row">Sonntag</th><td>nach Vereinbarung</td></tr>
               </tbody>
             </table>
-            <p class="nur-termin" style="margin-top:18px;padding:12px 16px;border:1px solid currentColor;border-radius:8px" data-r><strong>Ausdrücklich nur nach Terminvereinbarung</strong> – telefonisch oder per WhatsApp. Termine auch abends und am Wochenende möglich.</p>
+            <p class="nur-termin dia dia-g" data-r><strong>Ausdrücklich nur nach Terminvereinbarung</strong> – telefonisch oder per WhatsApp. Termine auch abends und am Wochenende möglich.</p>
           </div>
           <div id="anfahrt">
             <h2 data-r>Anfahrt</h2>
@@ -288,14 +360,15 @@ footer p{color:var(--muted);font-size:1.02rem;max-width:56ch}
               <span>Kartenansicht folgt</span>
             </div>
             <address data-r>Sie finden uns im Fitnesscenter „Freizeit Point“<br>Fährstraße 41<br>15890 Eisenhüttenstadt<br>(gegenüber vom Speicher)</address>
-      <p style="margin-top:14px"><a class="btn ghost" href="https://maps.app.goo.gl/QRPTqpLe9PgMzVeg9" target="_blank" rel="noopener">Route in Google Maps</a></p>
-            <p style="color:var(--muted);margin-top:8px" data-r>[Etage / Eingang, Haltestelle, Parkplätze]</p>
+            <p style="margin-top:18px" data-r><a class="btn ghost" href="https://maps.app.goo.gl/QRPTqpLe9PgMzVeg9" target="_blank" rel="noopener">Route in Google Maps</a></p>
+            <p style="color:var(--muted);margin-top:12px" data-r>[Etage / Eingang, Haltestelle, Parkplätze]</p>
           </div>
         </div>
       </section>
 
       <section data-img="3" aria-labelledby="h-faq" style="padding-top:0">
         <h2 id="h-faq" data-r>Gut zu wissen</h2>
+        <!-- UNGEPRÜFT (alte Aussage, nicht ausgebaut): „auf Wunsch stellen wir Kleidung“. Mit der Inhaberin abgleichen. -->
         <div class="faq" data-r>
           <details><summary>Was ziehe ich an?</summary><p>Bequeme, weite Kleidung. Die Thai-Massage wird bekleidet gegeben, auf Wunsch stellen wir Kleidung.</p></details>
           <details><summary>Wie lange sollte ich einplanen?</summary><p>Die Massagen dauern 10 Minuten bis 1 Stunde, die Dauer steht in der Preisliste. Planen Sie ein paar Minuten zum Ankommen dazu.</p></details>
@@ -305,16 +378,17 @@ footer p{color:var(--muted);font-size:1.02rem;max-width:56ch}
 
       <section class="field kontakt" id="kontakt" data-img="0" aria-labelledby="h-kontakt">
         <h2 id="h-kontakt" data-r>Termin vereinbaren</h2>
-        <p data-r style="margin-top:22px">Termine ausschließlich telefonisch oder per WhatsApp, auch auf Englisch.</p>
+        <p data-r style="margin-top:24px">Termine ausschließlich telefonisch oder per WhatsApp, auch auf Englisch.</p>
         <p lang="en" data-r style="margin-top:8px">Appointments by phone or WhatsApp only. English is welcome.</p>
         <div class="chan" data-r>
           <a class="btn dark" href="tel:+491749082582">Anrufen <span class="nw">+49 174 9082582</span></a>
-          <a class="btn ghost" style="color:var(--tan-ink);box-shadow:inset 0 0 0 2px var(--tan-ink)" href="https://wa.me/491749082582" rel="noopener">WhatsApp schreiben</a>
+          <a class="btn ghost" href="https://wa.me/491749082582" rel="noopener">WhatsApp schreiben</a>
         </div>
         <p class="kont-zeile" style="margin-top:14px" data-r>E-Mail: <span data-mail class="marker">[E-Mail ungeklärt]</span></p>
       </section>
     </main>
 
+    <div class="orn" aria-hidden="true" style="margin-top:clamp(40px,5vw,70px)"></div>
     <footer>
       <div class="big" aria-hidden="true"><span class="ch" data-name>Chuan</span><span class="zu"><span class="nw">Thai- und</span> <span class="nw">Gesundheitsmassagen</span></span></div>
       <ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul><p class="inh" style="margin-top:12px">Inhaberin: Chuanrak Thonke · Fährstraße 41 · 15890 Eisenhüttenstadt</p>
@@ -324,20 +398,28 @@ footer p{color:var(--muted);font-size:1.02rem;max-width:56ch}
   </div>
 </div>
 
+<div class="bar" id="bar">
+  <a class="btn" href="tel:+491749082582" aria-label="Anrufen, +49 174 9082582">Anrufen</a>
+  <a class="btn ghost" href="https://wa.me/491749082582" rel="noopener">WhatsApp</a>
+</div>
+
 <script src="kontakt.js"></script>
 <script>
 (function(){
-  var LADENNAME = 'Chuan';      /* Kurzform für Fließtext; der volle Name steht in LADENVOLL */      /* HIER den Ladennamen ersetzen */
+  var LADENNAME = 'Chuan';      /* Kurzform für Fließtext; der volle Name steht in LADENVOLL */
   var LADENVOLL = 'Chuan Thai- und Gesundheitsmassagen';  /* voller Name, Schreibweise genau so */
   var d = document;
-  d.documentElement.classList.add('js');
+  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
   d.querySelectorAll('[data-name]').forEach(function(n){ n.textContent = LADENNAME; });
   d.title = LADENVOLL + ' – Traditionelle Thai-Massage in Eisenhüttenstadt';
 
   var btn = d.querySelector('.menu'), ul = d.getElementById('nav-liste');
   btn.addEventListener('click', function(){ var o = ul.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Schließen' : 'Menü'; });
   ul.addEventListener('click', function(e){ if(e.target.closest('a')){ ul.classList.remove('open'); btn.setAttribute('aria-expanded', false); btn.textContent='Menü'; } });
+  d.addEventListener('keydown', function(e){ if(e.key === 'Escape' && ul.classList.contains('open')){ ul.classList.remove('open'); btn.setAttribute('aria-expanded', false); btn.textContent='Menü'; btn.focus(); } });
 
+  /* Einblenden: gestaffelt (Preiszeilen und Galerie nacheinander) */
+  d.querySelectorAll('.grp ul').forEach(function(l){ l.querySelectorAll('li').forEach(function(li, i){ li.style.setProperty('--d', (i * 90) + 'ms'); }); });
   var els = d.querySelectorAll('[data-r]');
   if('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.1, rootMargin:'0px 0px -6% 0px'});
@@ -354,6 +436,32 @@ footer p{color:var(--muted);font-size:1.02rem;max-width:56ch}
     secs.forEach(function(s){ so.observe(s); });
   }
 
+  /* Sanfte Parallaxe der Bühne (nur Transform, aus bei reduzierter Bewegung) */
+  var stage = d.getElementById('stage');
+  if(!reduce){
+    var tick = false;
+    function par(){ tick = false; var p = Math.min(1, Math.max(0, (window.scrollY || 0) / (innerHeight * 3))); stage.style.setProperty('--p', p.toFixed(3)); }
+    addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(par); } }, {passive:true});
+    par();
+  }
+
+  /* Klebende Leiste (Handy) weg, sobald der Kontaktabschnitt sichtbar ist */
+  var bar = d.getElementById('bar'), kon = d.getElementById('kontakt');
+  if(bar && kon && 'IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ bar.classList.toggle('off', e.isIntersecting); }); }, {threshold:.25}).observe(kon);
+  }
+
+  /* Öffnungszeiten: die Zeile von heute hervorheben (Berliner Zeit) */
+  try{
+    var wd = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'Europe/Berlin'}).format(new Date())];
+    d.querySelectorAll('.hours tr[data-wt]').forEach(function(tr){
+      if(tr.dataset.wt.split(',').indexOf(String(wd)) > -1){
+        tr.classList.add('heute');
+        var s = d.createElement('span'); s.className = 'tag'; s.textContent = 'heute';
+        tr.querySelector('th').appendChild(s);
+      }
+    });
+  }catch(e){}
 })();
 </script>
 </body>
