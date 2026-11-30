@@ -9,18 +9,25 @@
 <link rel="canonical" href="https://chuan-thaimassage.de/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Chuan Thai- und Gesundheitsmassagen – Thai-Massage in Eisenhüttenstadt">
+<meta property="og:description" content="Traditionelle Thaimassage, Aroma-Öl-, Kopf-, Rücken-, Fuß- und Gesichtsmassage. Fährstraße 41, Eisenhüttenstadt. Termine telefonisch oder per WhatsApp.">
 <meta property="og:url" content="https://chuan-thaimassage.de/">
 <meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://chuan-thaimassage.de/bilder/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Goldene Lotusblüte, darüber der Name Chuan Thai- und Gesundheitsmassagen">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2b2216">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232b2216'/%3E%3Cpath d='M32 12 48 34H16z M32 52 16 34h32z' fill='%23c8963e'/%3E%3C/svg%3E">
 <link rel="preload" href="schriften/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="bilder/chuan-portrait-696.webp" as="image" type="image/webp" imagesrcset="bilder/chuan-portrait-480.webp 480w, bilder/chuan-portrait-696.webp 696w" imagesizes="(min-width:1000px) 540px, 220px">
 <link rel="stylesheet" href="schriften/newsreader.css">
 <link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="start.css">
 <script>document.documentElement.classList.add('js')</script>
 <!-- ENTWURF – juristisch nicht freigegeben (Rechtstexte: impressum.html, datenschutz.html). -->
 <!--
-OFFEN (Stand Fassung 3, 30.11.2026; ausführlich in OFFEN.md). Nichts davon steht auf der Seite:
+OFFEN (Stand Fassung 4, 30.11.2026; ausführlich in OFFEN.md). Nichts davon steht auf der Seite:
  - Zustimmung der Inhaberin zur Veröffentlichung ihres Fotos (läuft über Aldias).
  - Ausbildung, Herkunft, Erfahrung der Inhaberin: nicht belegt, deshalb kein „Über uns“-Text.
  - Aussagen „Leichter gehen, als Sie kamen.“, „Tee zum Ankommen“, „frische Wäsche“, „auf Wunsch stellen wir Kleidung“: ungeprüft, entfernt.
@@ -28,172 +35,8 @@ OFFEN (Stand Fassung 3, 30.11.2026; ausführlich in OFFEN.md). Nichts davon steh
  - Anfahrt: Etage/Eingang, Haltestelle, Parkplätze unbekannt; Kartenansicht entfällt (nur Route-Knopf).
  - Kleinunternehmer ja/nein (Hinweis § 19 UStG in der Preisliste), USt-IdNr./W-IdNr. für das Impressum.
  - Postfach termine@chuan-thaimassage.de muss eingerichtet sein.
- - Echte Raumfotos: gibt es noch keine; die Zeichnungen sind Schmuck.
+ - Stimmungsbilder (bilder/stimmung/) sind KI-generierte Stillleben und zeigen nicht den Salon; echte Raumfotos gibt es noch nicht.
 -->
-<style>
-/* ===== Einstieg ===== */
-main section.hero{position:relative;background:var(--bg);overflow:hidden;padding:0}
-.hero .wrap{display:grid;gap:20px;justify-items:center;text-align:center;padding-top:6px;padding-bottom:40px}
-.htext{display:flex;flex-direction:column;align-items:center;gap:16px;min-width:0}
-.hero h1{font-size:clamp(2.2rem,9.3vw,3rem);line-height:1.02;font-weight:400}
-.hero .nutzen{font-size:clamp(1.3rem,1.1rem + .8vw,1.65rem);line-height:1.35;max-width:34ch}
-.hero .ort{font-size:1.1rem;text-wrap:balance;color:var(--muted);display:flex;align-items:baseline;justify-content:center}
-.hero .ort::before{display:none}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}
-.hero .cta .btn{flex:1 1 150px;max-width:230px}
-.hero .gruss{margin:10px 0 0;font-style:italic;font-size:1.3rem;line-height:1.5;color:var(--ink);max-width:40ch}
-.hero .gruss span{display:block;margin-top:8px;font-style:normal;color:var(--gold-soft);font-size:1.05rem}
-/* Handy: Reihenfolge Überschrift, Ort, Knöpfe, dann der Rest */
-.htext h1{order:1}.htext .ort{order:2}.htext .cta{order:3}.htext .nutzen{order:4}.htext .gruss{order:5}
-
-/* Bühne: Porträt im Torbogen, Lotus, Atem */
-.portal{--ph:clamp(230px,38svh,350px);position:relative;order:-1;width:min(100%,calc(var(--ph)*.7565));aspect-ratio:696/920;margin:6px 0 44px}
-.atem{position:absolute;inset:-9% -30%;background:radial-gradient(closest-side,rgba(230,190,110,.62),rgba(230,190,110,.2) 56%,rgba(230,190,110,0));animation:atem 7s ease-in-out infinite alternate;pointer-events:none} /* taste-skill-ignore: warmer Lichtschein ist Auftrag der Gestaltung */
-@keyframes atem{from{opacity:.65;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}
-.bogen2{position:absolute;inset:-14px -14px 0;border:2px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0;opacity:.55}
-.bogen{position:absolute;inset:0;border:4px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0;overflow:hidden;background:var(--surface)}
-.bogen img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.bogen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,var(--bg),rgba(43,34,22,0))} /* taste-skill-ignore: Verlauf im Foto, damit der Lotus in die Bühne übergeht */
-.lotus{position:absolute;left:-17%;width:134%;bottom:-7%;overflow:visible}
-.pt{transform:rotate(var(--a)) scale(var(--s));animation:bloom 2.4s var(--ease) var(--d) both}
-@keyframes bloom{from{transform:rotate(0deg) scale(.04);opacity:0}28%{opacity:1}}
-.rip{fill:none;stroke:var(--gold);stroke-width:1.5;opacity:.6;animation:rippeln 2s ease-out 1.6s both}
-@keyframes rippeln{from{opacity:0;transform:scaleX(.4)}}
-.hero .htext>*{animation:rise 1.1s var(--ease) both}
-.hero h1{animation-delay:.15s}.hero .ort{animation-delay:.3s}.hero .cta{animation-delay:.4s}.hero .nutzen{animation-delay:.5s}.hero .gruss{animation-delay:.6s}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}}
-@media(min-width:1000px){
-  .hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,88px);align-items:center;justify-items:stretch;text-align:left;min-height:calc(100svh - 82px);padding-block:20px 56px}
-  .htext{align-items:flex-start;gap:24px}
-  .htext>*{order:0!important}
-  .hero h1{font-size:clamp(3.6rem,1rem + 4.7vw,6.4rem);line-height:1}
-  .hero .ort{justify-content:flex-start}
-  .hero .ort::before{display:inline-block}
-  .hero .cta{justify-content:flex-start;margin-top:4px}
-  .hero .cta .btn{flex:0 0 auto;max-width:none}
-  .hero .gruss{margin-top:18px;padding-left:22px;border-left:3px solid var(--gold);font-size:1.3rem}
-  .portal{--ph:min(calc(100svh - 190px),800px);order:0;justify-self:center;margin:0}
-}
-
-/* ===== Goldener Faden ===== */
-main{position:relative}
-.faden{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:visible}
-.faden svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.faden .zug{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
-.faden .kopf-r{fill:var(--gold-soft);opacity:.28}
-.faden .kopf{fill:var(--gold)}
-.faden .kern{fill:#fff6dc}
-@supports (animation-timeline:scroll()){
-  .faden.zeit .zug{animation:zeichnen linear both;animation-timeline:scroll(root block)}
-}
-
-/* ===== Abschnitte ===== */
-main section{padding:clamp(84px,11vw,150px) 0}
-h2{font-size:clamp(2.3rem,1.4rem + 3.2vw,4.2rem);max-width:14ch}
-.gut{margin-top:.2em}
-
-/* Preisliste als Speisekarte */
-.preise .wrap{display:grid;gap:40px;align-items:start}
-.preise h2{max-width:12ch}
-.preise .note{margin-top:28px;font-size:1.15rem;color:var(--paper-muted)}
-.preise .note+.cta{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
-.karte .grp+.grp{margin-top:clamp(44px,5vw,72px)}
-.grp h3{display:flex;align-items:center;font-style:italic;font-size:clamp(1.9rem,1.4rem + 1.7vw,2.7rem);line-height:1.05;margin-bottom:10px}
-.grp h3::before{content:"";width:.3em;height:.3em;margin-right:.5em;background:var(--gold-deep);transform:rotate(45deg);flex:none}
-.grp ul{list-style:none}
-.grp li{display:flex;align-items:baseline;gap:.7em;padding:15px 14px;margin:0 -14px;transition:background .3s var(--ease)}
-.grp .nm{flex:0 1 auto;font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);line-height:1.25;transition:color .3s}
-.grp .dots{flex:1 1 1.5em;min-width:1.2em;border-bottom:2px dotted #7f560f99;transform:translateY(-.32em)}
-.grp .pr{flex:none;font-size:clamp(1.5rem,1.25rem + .9vw,2rem);font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(hover:hover){
-  .grp li:hover{background:#7f560f14}
-  .grp li:hover .nm{color:var(--gold-deep)}
-}
-@media(min-width:1000px){
-  .preise .wrap{grid-template-columns:5fr 7fr;gap:clamp(48px,7vw,110px)}
-  .preise .intro{position:sticky;top:120px}
-}
-
-/* Schmuckbänder (eigene Zeichnungen) */
-.band{height:clamp(190px,28vw,400px);overflow:hidden;background:var(--surface)}
-.band img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
-
-/* Gutscheine */
-.gutschein .wrap{display:grid;gap:52px;align-items:center}
-.gutschein p+p{margin-top:16px}
-.gutschein .chan{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.voucher{position:relative;background:#e3cb98;color:var(--btn-ink);padding:0 0 34px;max-width:540px;width:100%;overflow:hidden;rotate:-1.6deg;transition:rotate .8s var(--ease);justify-self:center}
-.voucher .orn{margin:0 0 26px;filter:brightness(.55) saturate(.9)}
-.voucher h3{font-size:clamp(2.2rem,1.6rem + 2.4vw,3.4rem);padding:0 30px}
-.voucher .vn{padding:0 30px;margin-top:10px;font-size:1.2rem;font-style:italic;max-width:none}
-.voucher .vw{display:flex;align-items:flex-end;gap:12px;padding:0 30px;margin-top:38px;font-size:1.15rem;max-width:none}
-.voucher .vw i{flex:1;border-bottom:2px solid #1f170c88;height:1.2em}
-.voucher::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.5) 50%,rgba(255,255,255,0) 62%);transform:translateX(-130%);animation:glanz 8s ease-in-out 1.5s infinite;pointer-events:none} /* taste-skill-ignore: dezenter Glanz, Auftrag der Gestaltung */
-@keyframes glanz{0%,62%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
-@media(hover:hover){.voucher:hover{rotate:0deg}}
-@media(min-width:1000px){.gutschein .wrap{grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,110px)}}
-
-/* Zeiten und Anfahrt */
-.zeiten .wrap{display:grid;gap:clamp(64px,9vw,100px);align-items:start}
-.hours{width:100%;max-width:540px;border-collapse:collapse;margin-top:34px}
-.hours th,.hours td{padding:17px 18px;text-align:left;font-weight:400}
-.hours td{text-align:right;white-space:nowrap}
-.hours tr:nth-child(odd){background:#2b22160d}
-.hours tr.heute{background:var(--bg);color:var(--ink)}
-.hours .tag{display:inline-block;margin-left:.7em;font-size:.95rem;font-style:italic;color:var(--gold-soft)}
-@media(max-width:520px){.hours th,.hours td{padding:15px 12px;font-size:1.05rem}.hours .tag{display:block;margin:0}}
-.nur-termin{margin-top:22px;padding:20px 24px;background:#2b22160d;max-width:540px}
-address{font-style:normal;margin-top:28px;font-size:clamp(1.4rem,1.2rem + .8vw,1.8rem);line-height:1.35}
-address strong{font-weight:500}
-.route{margin-top:26px}
-.route .btn{white-space:nowrap}
-@media(min-width:1000px){.zeiten .wrap{grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,110px)}}
-
-/* Fragen */
-.faq-sec .wrap{display:grid;gap:36px;align-items:start}
-.faq{display:grid;gap:8px;max-width:720px}
-.faq details{background:#46391f;transition:background .3s}
-.faq details:hover,.faq details[open]{background:#54452a}
-.faq summary{cursor:pointer;list-style:none;padding:22px 24px;display:flex;justify-content:space-between;gap:20px;min-height:64px;align-items:center;font-size:1.35rem}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--gold);font-size:1.8rem;transition:transform .4s var(--ease)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{padding:0 24px 24px;color:var(--ink);max-width:60ch}
-@media(min-width:1000px){.faq-sec .wrap{grid-template-columns:5fr 7fr;gap:clamp(48px,7vw,110px)}}
-
-/* Kontakt */
-.kontakt{background:var(--surface)}
-.kontakt h2{max-width:12ch}
-.tor{display:none;width:min(100%,300px);aspect-ratio:2/3;border-radius:999px 999px 0 0;overflow:hidden;border:3px solid var(--gold);border-bottom:0;background:var(--surface);justify-self:center}
-.tor img{width:100%;height:100%;object-fit:cover}
-@media(min-width:1000px){.kontakt .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(48px,7vw,110px);align-items:center}.tor{display:block}}
-.kontakt .chan{display:flex;gap:14px;flex-wrap:wrap;margin:34px 0 26px}
-.kontakt .kz{margin-top:14px}
-.kontakt a:not(.btn){color:var(--gold-soft)}
-
-/* Klebende Leiste (nur Handy): Anrufen / WhatsApp, erscheint nach dem Einstieg */
-.bar{display:none}
-@media(max-width:999px){
-  :root{--bar:calc(76px + env(safe-area-inset-bottom,0px))}
-  .bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);transition:transform .5s var(--ease),visibility .5s}
-  .bar .btn{flex:1;padding:0 1em}
-  .bar.off{transform:translateY(110%);visibility:hidden}
-}
-
-/* Einblenden, dezent: nur mit Skript versteckt */
-.js [data-r]{opacity:0;transform:translateY(16px)}
-.js [data-r].in{opacity:1;transform:none;transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms)}
-.js .grp li[data-r].in{transition:opacity .9s var(--ease) var(--d,0ms),transform .9s var(--ease) var(--d,0ms),background .3s var(--ease)}
-
-@media(prefers-reduced-motion:reduce){
-  .js [data-r]{opacity:1;transform:none}
-  .faden .zug{stroke-dashoffset:0}
-  .faden .kopf-r,.faden .kopf,.faden .kern{display:none}
-  .atem{animation:none;opacity:.85}
-  .voucher{rotate:none}
-  .voucher::after{display:none}
-}
-</style>
 </head>
 <body>
 <a class="sr" href="#inhalt">Zum Inhalt springen</a>
@@ -204,7 +47,7 @@ address strong{font-weight:500}
     <nav aria-label="Hauptmenü">
       <button class="menu" aria-expanded="false" aria-controls="nav-liste">Menü</button>
       <ul id="nav-liste">
-        <li><a href="#behandlungen">Behandlungen</a></li>
+        <li><a href="#behandlungen">Behandlungen und Preise</a></li>
         <li><a href="#gutscheine">Gutscheine</a></li>
         <li><a href="#anfahrt">Anfahrt</a></li>
         <li><a class="btn" href="#kontakt">Termin vereinbaren</a></li>
@@ -214,52 +57,62 @@ address strong{font-weight:500}
 </header>
 
 <main id="inhalt">
-  <section class="hero" aria-labelledby="titel">
+  <section class="hero korn" aria-labelledby="titel">
+    <div class="heroBild" aria-hidden="true"><img src="bilder/stimmung/stimmung-lotus-900.webp" srcset="bilder/stimmung/stimmung-lotus-900.webp 900w, bilder/stimmung/stimmung-lotus-1800.webp 1800w" sizes="100vw" width="1800" height="1012" alt="" decoding="async" fetchpriority="low"></div>
+    <canvas class="staub" id="staub-h" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="htext">
-        <h1 id="titel">Thai-Massage in <span class="nw">Eisenhüttenstadt</span></h1>
+        <h1 id="titel"><span class="z" style="--i:0"><span>Thai-Massage in</span></span><span class="z" style="--i:1"><span>Eisenhüttenstadt</span></span></h1>
         <p class="nutzen">Traditionelle Thai-Massage, Aroma-Öl-, Kopf-, Rücken-, Fuß- und Gesichtsmassage, von 10 Minuten bis 1 Stunde.</p>
         <p class="ort dia dia-g">Im Fitnesscenter „Freizeit Point“, Fährstraße 41</p>
         <div class="cta">
           <a class="btn" href="tel:+491749082582" aria-label="Anrufen, +49 174 9082582">Anrufen</a>
           <a class="btn ghost" href="https://wa.me/491749082582?text=Guten%20Tag%2C%20ich%20m%C3%B6chte%20gern%20einen%20Termin%20vereinbaren." rel="noopener">WhatsApp</a>
+          <a class="lnk" href="#behandlungen">Preise ansehen</a>
         </div>
         <p class="gruss">Ich bin Chuanrak und heiße Sie in meinem Salon „Herzlich Willkommen“ und wünsche Ihnen einen angenehmen Aufenthalt bei einer wohltuenden Massage.<span>Chuanrak, Inhaberin</span></p>
       </div>
 
       <div class="portal" id="portal">
+        <div class="strahl" aria-hidden="true"></div>
         <div class="atem" aria-hidden="true"></div>
         <div class="bogen2" aria-hidden="true"></div>
         <div class="bogen"><img src="bilder/chuan-portrait-696.webp" srcset="bilder/chuan-portrait-480.webp 480w, bilder/chuan-portrait-696.webp 696w" sizes="(min-width:1000px) 540px, 220px" width="696" height="920" alt="Chuanrak, die Inhaberin, im Portrait" fetchpriority="high"></div>
-        <svg class="lotus" viewBox="0 0 400 150" aria-hidden="true" focusable="false">
-          <ellipse class="rip" cx="200" cy="140" rx="190" ry="11" style="transform-origin:200px 140px"/>
-          <ellipse class="rip" cx="200" cy="142" rx="150" ry="7" style="transform-origin:200px 142px"/>
-          <g transform="translate(200 138)">
-            <g fill="#8f6420">
-              <path class="pt" style="--a:-66deg;--s:1.08;--d:.55s" d="M0 0C-27 -20 -31 -80 0 -118C31 -80 27 -20 0 0Z"/>
-              <path class="pt" style="--a:66deg;--s:1.08;--d:.55s" d="M0 0C-27 -20 -31 -80 0 -118C31 -80 27 -20 0 0Z"/>
-              <path class="pt" style="--a:-36deg;--s:1.14;--d:.45s" d="M0 0C-27 -20 -31 -80 0 -118C31 -80 27 -20 0 0Z"/>
-              <path class="pt" style="--a:36deg;--s:1.14;--d:.45s" d="M0 0C-27 -20 -31 -80 0 -118C31 -80 27 -20 0 0Z"/>
-              <path class="pt" style="--a:0deg;--s:1.16;--d:.4s" d="M0 0C-27 -20 -31 -80 0 -118C31 -80 27 -20 0 0Z"/>
+        <svg class="lotus" viewBox="0 0 400 170" aria-hidden="true" focusable="false">
+          <defs><path id="pt" d="M0 0C-27 -20 -31 -80 0 -118C31 -80 27 -20 0 0Z"/></defs>
+          <ellipse class="rip" cx="200" cy="160" rx="190" ry="10"/>
+          <ellipse class="rip" cx="200" cy="162" rx="150" ry="6.5"/>
+          <g transform="translate(200 150)" style="stroke:#2b2216;stroke-opacity:.35;stroke-width:1.4">
+            <g fill="#6b4614">
+              <use href="#pt" class="pt" style="--a:-78deg;--s:1;--d:.5s"/><use href="#pt" class="pt" style="--a:78deg;--s:1;--d:.5s"/>
+              <use href="#pt" class="pt" style="--a:-58deg;--s:1.1;--d:.65s"/><use href="#pt" class="pt" style="--a:58deg;--s:1.1;--d:.65s"/>
+              <use href="#pt" class="pt" style="--a:-38deg;--s:1.18;--d:.8s"/><use href="#pt" class="pt" style="--a:38deg;--s:1.18;--d:.8s"/>
+              <use href="#pt" class="pt" style="--a:0deg;--s:1.22;--d:.95s"/>
             </g>
-            <g fill="#c8963e">
-              <path class="pt" style="--a:-50deg;--s:.98;--d:.8s" d="M0 0C-27 -20 -31 -80 0 -118C31 -80 27 -20 0 0Z"/>
-              <path class="pt" style="--a:50deg;--s:.98;--d:.8s" d="M0 0C-27 -20 -31 -80 0 -118C31 -80 27 -20 0 0Z"/>
-              <path class="pt" style="--a:-17deg;--s:1.04;--d:.7s" d="M0 0C-27 -20 -31 -80 0 -118C31 -80 27 -20 0 0Z"/>
-              <path class="pt" style="--a:17deg;--s:1.04;--d:.7s" d="M0 0C-27 -20 -31 -80 0 -118C31 -80 27 -20 0 0Z"/>
+            <g fill="#a8762a">
+              <use href="#pt" class="pt" style="--a:-66deg;--s:.98;--d:1.1s"/><use href="#pt" class="pt" style="--a:66deg;--s:.98;--d:1.1s"/>
+              <use href="#pt" class="pt" style="--a:-46deg;--s:1.06;--d:1.25s"/><use href="#pt" class="pt" style="--a:46deg;--s:1.06;--d:1.25s"/>
+              <use href="#pt" class="pt" style="--a:-24deg;--s:1.12;--d:1.4s"/><use href="#pt" class="pt" style="--a:24deg;--s:1.12;--d:1.4s"/>
             </g>
-            <g fill="#f0e2bf">
-              <path class="pt" style="--a:-30deg;--s:.8;--d:1.05s" d="M0 0C-27 -20 -31 -80 0 -118C31 -80 27 -20 0 0Z"/>
-              <path class="pt" style="--a:30deg;--s:.8;--d:1.05s" d="M0 0C-27 -20 -31 -80 0 -118C31 -80 27 -20 0 0Z"/>
-              <path class="pt" style="--a:0deg;--s:.9;--d:1.2s" d="M0 0C-27 -20 -31 -80 0 -118C31 -80 27 -20 0 0Z"/>
+            <g fill="#d9ad5c">
+              <use href="#pt" class="pt" style="--a:-52deg;--s:.8;--d:1.6s"/><use href="#pt" class="pt" style="--a:52deg;--s:.8;--d:1.6s"/>
+              <use href="#pt" class="pt" style="--a:-33deg;--s:.9;--d:1.75s"/><use href="#pt" class="pt" style="--a:33deg;--s:.9;--d:1.75s"/>
+              <use href="#pt" class="pt" style="--a:-13deg;--s:.97;--d:1.9s"/><use href="#pt" class="pt" style="--a:13deg;--s:.97;--d:1.9s"/>
+            </g>
+            <g fill="#f6e6bb">
+              <use href="#pt" class="pt" style="--a:-22deg;--s:.66;--d:2.2s"/><use href="#pt" class="pt" style="--a:22deg;--s:.66;--d:2.2s"/>
+              <use href="#pt" class="pt" style="--a:0deg;--s:.8;--d:2.4s"/>
             </g>
           </g>
+          <circle class="herz-ring" cx="200" cy="110" r="12"/>
+          <circle class="herz" id="herz" cx="200" cy="110" r="5.5"/>
         </svg>
       </div>
     </div>
   </section>
 
-  <section class="paper preise" id="behandlungen" data-faden aria-labelledby="h-beh">
+  <section class="paper preise sheet" id="behandlungen" data-knoten aria-labelledby="h-beh">
+    <div class="borte" aria-hidden="true"><div class="borte-i"></div></div>
     <div class="wrap">
       <div class="intro">
         <h2 id="h-beh" data-r>Ich biete folgende Massagen an</h2>
@@ -268,12 +121,21 @@ address strong{font-weight:500}
           <a class="btn" href="tel:+491749082582" aria-label="Anrufen, +49 174 9082582">Anrufen</a>
           <a class="btn ghost" href="https://wa.me/491749082582?text=Guten%20Tag%2C%20ich%20m%C3%B6chte%20gern%20einen%20Termin%20vereinbaren." rel="noopener">WhatsApp</a>
         </div>
+        <div class="bildkarte" data-r><img src="bilder/stimmung/stimmung-oelschale-900.webp" srcset="bilder/stimmung/stimmung-oelschale-900.webp 900w, bilder/stimmung/stimmung-oelschale-1800.webp 1800w" sizes="(min-width:1000px) 540px, 90vw" width="1800" height="1012" loading="lazy" decoding="async" alt="Keramikschale mit goldenem Öl und eine Frangipani-Blüte"></div>
       </div>
       <!-- PREISE: laut Preisliste_20261129.xls (Mail des Vaters vom 29.11.2026), vom Betreiber der Seite aus der Vorschau abgelesen, Excel nicht selbst gegengelesen. Alle Zahlen bitte mit der Inhaberin abgleichen.
            OFFEN: Kleinunternehmer ja/nein? Falls ja, Hinweis nach § 19 UStG in die Preisliste (siehe ERGAENZUNG-LADEN.md Nr. 1); sonst Preise ohne Zusatz. Nichts angenommen. -->
       <div class="karte">
         <div class="grp">
-          <h3 data-r>1 Stunde</h3>
+          <div class="grp-kopf" data-r>
+            <svg class="zeichnung" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <path pathLength="1" style="--i:0" d="M42 110V82C37 74 27 66 23 57C21 51 28 47 32 52L40 62V37C40 31 48 31 48 37V59V27C48 21 57 21 57 27V59V33C57 27 65 27 65 33V59V43C65 37 73 37 73 43V74C75 88 74 100 70 110Z"/>
+              <path pathLength="1" style="--i:1" d="M42 110H70"/>
+              <path class="t" pathLength="1" style="--i:2" d="M96 24C96 24 84 40 84 48C84 55 89 60 96 60C103 60 108 55 108 48C108 40 96 24 96 24Z"/>
+              <path pathLength="1" style="--i:3" d="M90 49C90 53 93 55 96 55"/>
+            </svg>
+            <h3>1 Stunde</h3>
+          </div>
           <ul>
             <li data-r><span class="nm">Traditionelle Thaimassage</span><span class="dots" aria-hidden="true"></span><span class="pr">50,00 €</span></li>
             <li data-r><span class="nm">Aroma-Öl-Massage</span><span class="dots" aria-hidden="true"></span><span class="pr">55,00 €</span></li>
@@ -281,21 +143,50 @@ address strong{font-weight:500}
           </ul>
         </div>
         <div class="grp">
-          <h3 data-r>40 Minuten</h3>
+          <div class="grp-kopf" data-r>
+            <svg class="zeichnung" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <circle pathLength="1" style="--i:0" cx="60" cy="40" r="20"/>
+              <path pathLength="1" style="--i:1" d="M52 59V72M68 59V72"/>
+              <path pathLength="1" style="--i:2" d="M16 110C18 90 36 78 52 72M104 110C102 90 84 78 68 72"/>
+              <circle class="t" pathLength="1" style="--i:3" cx="30" cy="92" r="5"/>
+              <circle class="t" pathLength="1" style="--i:4" cx="90" cy="92" r="5"/>
+              <path pathLength="1" style="--i:5" d="M50 38Q54 41 58 38M64 38Q68 41 72 38"/>
+            </svg>
+            <h3>40 Minuten</h3>
+          </div>
           <ul>
             <!-- ENTSCHIEDEN (Ainz, 30.11.2026): Zusatz „(gegen Bürosyndrom)“ von der Website entfernt (Heilversprechen, HWG § 1/§ 3, HeilprG § 1). Die Preisliste der Inhaberin enthält ihn weiter; Rücksprache mit ihr offen. -->
             <li data-r><span class="nm">Kopf-, Hals-, Schultermassage</span><span class="dots" aria-hidden="true"></span><span class="pr">40,00 €</span></li>
           </ul>
         </div>
         <div class="grp">
-          <h3 data-r>30 Minuten</h3>
+          <div class="grp-kopf" data-r>
+            <svg class="zeichnung" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <path pathLength="1" style="--i:0" d="M52 112C40 112 36 101 38 89C40 75 46 66 47 56C48 46 58 42 66 47C74 52 73 64 71 76C69 90 68 112 52 112Z"/>
+              <path class="t" pathLength="1" style="--i:1" d="M45 29a7.5 7.5 0 1 0 .1 0Z"/>
+              <path class="t" pathLength="1" style="--i:2" d="M63 24a5.5 5.5 0 1 0 .1 0Z"/>
+              <path class="t" pathLength="1" style="--i:3" d="M76 30a4.5 4.5 0 1 0 .1 0Z"/>
+              <path class="t" pathLength="1" style="--i:4" d="M85 40a4 4 0 1 0 .1 0Z"/>
+              <path class="t" pathLength="1" style="--i:5" d="M90 52a3.4 3.4 0 1 0 .1 0Z"/>
+            </svg>
+            <h3>30 Minuten</h3>
+          </div>
           <ul>
             <li data-r><span class="nm">Rückenmassage</span><span class="dots" aria-hidden="true"></span><span class="pr">35,00 €</span></li>
             <li data-r><span class="nm">Fußmassage</span><span class="dots" aria-hidden="true"></span><span class="pr">35,00 €</span></li>
           </ul>
         </div>
         <div class="grp">
-          <h3 data-r>10 Minuten</h3>
+          <div class="grp-kopf" data-r>
+            <svg class="zeichnung" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+              <path pathLength="1" style="--i:0" d="M60 14C84 14 94 38 92 62C90 88 76 108 60 108C44 108 30 88 28 62C26 38 36 14 60 14Z"/>
+              <path pathLength="1" style="--i:1" d="M42 58Q49 64 56 58M64 58Q71 64 78 58"/>
+              <path pathLength="1" style="--i:2" d="M60 62V76Q56 80 52 77"/>
+              <path pathLength="1" style="--i:3" d="M50 90Q60 96 70 90"/>
+              <path pathLength="1" style="--i:4" d="M40 47Q49 42 56 46M64 46Q71 42 80 47"/>
+            </svg>
+            <h3>10 Minuten</h3>
+          </div>
           <ul>
             <li data-r><span class="nm">Gesichtsmassage</span><span class="dots" aria-hidden="true"></span><span class="pr">10,00 €</span></li>
           </ul>
@@ -304,9 +195,11 @@ address strong{font-weight:500}
     </div>
   </section>
 
-  <div class="band" data-faden><img src="bilder/kraeuterstempel.svg" width="1500" height="1000" loading="lazy" alt="Gezeichnete Kräuterstempel auf rotem Tuch mit Webborte"></div>
+  <div class="band" data-par><img src="bilder/stimmung/band-lotus-1200.webp" srcset="bilder/stimmung/band-lotus-1200.webp 1200w, bilder/stimmung/band-lotus-2048.webp 2048w" sizes="100vw" width="2048" height="878" loading="lazy" decoding="async" alt="Lotusblüte auf dunklem Wasser im goldenen Licht"></div>
 
-  <section class="gutschein" id="gutscheine" data-faden aria-labelledby="h-gut">
+  <section class="gutschein" id="gutscheine" data-knoten aria-labelledby="h-gut">
+    <div class="borte" aria-hidden="true"><div class="borte-i"></div></div>
+    <div class="geist" aria-hidden="true" id="geist">Chuan</div>
     <div class="wrap">
       <div>
         <h2 id="h-gut" data-r>Gutscheine</h2>
@@ -319,18 +212,28 @@ address strong{font-weight:500}
           </div>
         </div>
       </div>
-      <div data-r>
-        <div class="voucher" role="img" aria-label="Abbildung eines Geschenkgutscheins von Chuan Thai- und Gesundheitsmassagen">
-          <div class="orn" aria-hidden="true"></div>
-          <h3>Geschenkgutschein</h3>
-          <p class="vn">Chuan Thai- und Gesundheitsmassagen</p>
-          <p class="vw">Wert <i></i></p>
+      <div class="v3d" id="v3d" data-r>
+        <div class="v-schwebe">
+          <div class="voucher" role="img" aria-label="Abbildung eines Geschenkgutscheins von Chuan Thai- und Gesundheitsmassagen">
+            <div class="v-gitter"></div>
+            <div class="v-inhalt">
+              <div>
+                <h3>Geschenkgutschein</h3>
+                <p class="vn">Chuan Thai- und Gesundheitsmassagen</p>
+              </div>
+              <p class="vw">Wert <i></i></p>
+            </div>
+            <div class="orn" aria-hidden="true"></div>
+            <div class="v-folie"></div>
+            <div class="v-glanz"></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="paper zeiten" id="zeiten" data-faden aria-labelledby="h-zeiten">
+  <section class="paper zeiten sheet" id="zeiten" data-knoten aria-labelledby="h-zeiten">
+    <div class="borte" aria-hidden="true"><div class="borte-i"></div></div>
     <div class="wrap">
       <div>
         <h2 id="h-zeiten" data-r>Öffnungszeiten</h2>
@@ -344,7 +247,13 @@ address strong{font-weight:500}
         </table>
         <p class="nur-termin dia dia-g" data-r><strong>Ausdrücklich nur nach Terminvereinbarung</strong> – telefonisch oder per WhatsApp. Termine auch abends und am Wochenende möglich.</p>
       </div>
-      <div id="anfahrt">
+      <div id="anfahrt" class="anf">
+        <svg class="siegel" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <g class="ring" fill="currentColor"><path d="M60 2L65 8L60 14L55 8Z"/><path d="M60 106L65 112L60 118L55 112Z"/><path d="M2 60L8 55L14 60L8 65Z"/><path d="M106 60L112 55L118 60L112 65Z"/><path d="M19 19L25 19L25 25L19 25Z" transform="rotate(45 22 22)"/><path d="M95 19L101 19L101 25L95 25Z" transform="rotate(45 98 22)"/><path d="M19 95L25 95L25 101L19 101Z" transform="rotate(45 22 98)"/><path d="M95 95L101 95L101 101L95 101Z" transform="rotate(45 98 98)"/></g>
+          <path d="M60 30L90 60L60 90L30 60Z" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M60 44L76 60L60 76L44 60Z" fill="currentColor"/>
+          <circle cx="60" cy="60" r="4" fill="#f1e8da"/>
+        </svg>
         <h2 data-r>Anfahrt</h2>
         <!-- OFFEN: Etage/Eingang, Haltestelle, Parkplätze unbekannt (nicht auf der Seite). Eine Kartenansicht gibt es nicht: nur der Route-Knopf. -->
         <address data-r><strong>Fitnesscenter „Freizeit Point“</strong><br>Fährstraße 41<br>15890 Eisenhüttenstadt<br>(gegenüber vom Speicher)</address>
@@ -353,11 +262,15 @@ address strong{font-weight:500}
     </div>
   </section>
 
-  <div class="band" data-faden><img src="bilder/tuecher.svg" width="1500" height="1000" loading="lazy" alt="Gezeichnete gefaltete Handtücher mit Teelicht"></div>
+  <div class="band" data-par><img src="bilder/stimmung/band-orchidee-1200.webp" srcset="bilder/stimmung/band-orchidee-1200.webp 1200w, bilder/stimmung/band-orchidee-2048.webp 2048w" sizes="100vw" width="2048" height="878" loading="lazy" decoding="async" alt="Orchidee und Frangipani-Blüten auf dunklem Holz"></div>
 
-  <section class="faq-sec" data-faden aria-labelledby="h-faq">
+  <section class="faq-sec korn" data-knoten aria-labelledby="h-faq">
+    <div class="borte" aria-hidden="true"><div class="borte-i"></div></div>
     <div class="wrap">
-      <h2 id="h-faq" data-r>Gut zu wissen</h2>
+      <div>
+        <h2 id="h-faq" data-r>Gut zu wissen</h2>
+        <div class="bildkarte fq" data-r><img src="bilder/stimmung/stimmung-tuecher-900.webp" srcset="bilder/stimmung/stimmung-tuecher-900.webp 900w, bilder/stimmung/stimmung-tuecher-1800.webp 1800w" sizes="(min-width:1000px) 40vw, 90vw" width="1800" height="1012" loading="lazy" decoding="async" alt="Gerollte Handtücher mit einer Frangipani-Blüte"></div>
+      </div>
       <!-- OFFEN: „Was ziehe ich an?“ (Kleidung, auf Wunsch gestellt) entfernt, ungeprüft. -->
       <div class="faq" data-r>
         <details><summary>Wie bekomme ich einen Termin?</summary><p>Telefonisch oder per WhatsApp, auch auf Englisch. Termine gibt es ausschließlich nach Vereinbarung, auch abends und am Wochenende.</p></details>
@@ -367,34 +280,45 @@ address strong{font-weight:500}
     </div>
   </section>
 
-  <section class="kontakt" id="kontakt" data-faden aria-labelledby="h-kontakt">
+  <section class="kontakt sheet" id="kontakt" data-knoten aria-labelledby="h-kontakt">
+    <div class="borte" aria-hidden="true"><div class="borte-i"></div></div>
+    <div class="thai" aria-hidden="true" lang="th" id="thai">สวัสดี</div>
+    <canvas class="staub" id="staub-k" aria-hidden="true"></canvas>
     <div class="wrap">
       <div>
       <h2 id="h-kontakt" data-r>Termin vereinbaren</h2>
       <p data-r style="margin-top:24px">Termine ausschließlich telefonisch oder per WhatsApp, auch auf Englisch.</p>
       <p lang="en" data-r style="margin-top:8px">Appointments by phone or WhatsApp only. English is welcome.</p>
       <div class="chan" data-r>
-        <a class="btn gross" href="tel:+491749082582">Anrufen <span class="nw">+49 174 9082582</span></a>
+        <a class="btn gross" id="ziel" href="tel:+491749082582">Anrufen <span class="nw">+49 174 9082582</span></a>
         <a class="btn gross ghost" href="https://wa.me/491749082582" rel="noopener">WhatsApp schreiben</a>
       </div>
       <p class="kz" data-r>E-Mail: <span data-mail>termine@chuan-thaimassage.de</span></p>
       </div>
-      <div class="tor" data-r><img src="bilder/frangipani.svg" width="1000" height="1500" loading="lazy" alt="Gezeichnete Frangipani-Blüten zwischen dunklen Blättern"></div>
+      <div class="tor" data-r><img src="bilder/stimmung/stimmung-orchidee-900.webp" srcset="bilder/stimmung/stimmung-orchidee-900.webp 900w, bilder/stimmung/stimmung-orchidee-1800.webp 1800w" sizes="300px" width="1800" height="1012" loading="lazy" decoding="async" style="object-position:68% 50%" alt="Orchidee und Frangipani-Blüten"></div>
     </div>
   </section>
 
-  <div class="faden zeit" id="faden" aria-hidden="true">
-    <svg id="faden-svg" focusable="false"><path class="zug" id="zug" pathLength="1" d=""/><g id="kopf" style="display:none"><circle class="kopf-r" r="15"/><path class="kopf" d="M0 -8L8 0L0 8L-8 0Z"/><circle class="kern" r="2.6"/></g></svg>
+  <div class="faden" id="faden" aria-hidden="true">
+    <svg id="faden-svg" focusable="false">
+      <path id="mess" d="" fill="none" stroke="none"/>
+      <path class="f f-gl" id="f1" pathLength="1" d=""/>
+      <path class="f f-sch" id="f2" pathLength="1" d=""/>
+      <path class="f f-ker" id="f3" pathLength="1" d=""/>
+      <g id="knoten"></g>
+      <g id="kopf" style="display:none"><circle class="kopf-r" r="16"/><path class="kopf" d="M0 -8L8 0L0 8L-8 0Z"/></g>
+    </svg>
   </div>
 </main>
 
 <footer class="fuss">
   <div class="wrap">
     <div class="orn" aria-hidden="true" style="margin-bottom:clamp(36px,5vw,64px)"></div>
-    <div class="big" aria-hidden="true"><span class="ch">Chuan</span><span class="zu"><span class="nw">Thai- und</span> <span class="nw">Gesundheitsmassagen</span></span></div>
+    <div class="big" aria-hidden="true" id="gross"><span class="ch">Chuan</span><span class="zu"><span class="nw">Thai- und</span> <span class="nw">Gesundheitsmassagen</span></span></div>
     <ul><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul>
     <p>Inhaberin: Chuanrak Thonke · Fährstraße 41 · 15890 Eisenhüttenstadt</p>
     <p>Hinweis: Wir bieten ausschließlich klassische Thai-Massage und Wellness an. Erotische Massagen oder sexuelle Dienstleistungen sind nicht Teil unseres Angebots.</p>
+    <p>Die Stimmungsbilder auf dieser Seite sind KI-generierte Illustrationen und zeigen nicht unseren Salon.</p>
     <p>© Chuan Thai- und Gesundheitsmassagen</p>
   </div>
 </footer>
@@ -405,109 +329,6 @@ address strong{font-weight:500}
 </div>
 
 <script src="kontakt.js"></script>
-<script>
-(function(){
-  var d = document, w = window;
-  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-  /* Menü */
-  var btn = d.querySelector('.menu'), ul = d.getElementById('nav-liste');
-  function zu(){ ul.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = 'Menü'; }
-  btn.addEventListener('click', function(){ var o = ul.classList.toggle('open'); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Schließen' : 'Menü'; });
-  ul.addEventListener('click', function(e){ if(e.target.closest('a')) zu(); });
-  d.addEventListener('keydown', function(e){ if(e.key === 'Escape' && ul.classList.contains('open')){ zu(); btn.focus(); } });
-
-  /* Einblenden: dezent, gestaffelt bei den Preiszeilen */
-  d.querySelectorAll('.grp ul').forEach(function(l){ l.querySelectorAll('li').forEach(function(li, i){ li.style.setProperty('--d', (i * 80) + 'ms'); }); });
-  var els = d.querySelectorAll('[data-r]');
-  if('IntersectionObserver' in w){
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.1, rootMargin:'0px 0px -6% 0px'});
-    els.forEach(function(e){ io.observe(e); });
-  } else els.forEach(function(e){ e.classList.add('in'); });
-
-  /* Goldener Faden: Er startet am Lotus und zeichnet sich beim Scrollen durch die Seite.
-     Zeichnen: CSS (animation-timeline: scroll) wo es das gibt, sonst dieses Skript. Die Spitze (Raute) setzt immer das Skript. */
-  var main = d.getElementById('inhalt'), svg = d.getElementById('faden-svg'), zug = d.getElementById('zug'), kopf = d.getElementById('kopf'), faden = d.getElementById('faden');
-  var cssZeit = !!(w.CSS && CSS.supports && CSS.supports('animation-timeline:scroll()'));
-  if(!cssZeit) faden.classList.remove('zeit');
-  var len = 0, mainTop = 0, letzteH = 0, zaehler = 0, kz = d.createElement('style'); d.head.appendChild(kz);
-  function bauen(){
-    var mr = main.getBoundingClientRect(), top = mr.top + w.scrollY, W = main.clientWidth, H = main.scrollHeight;
-    var wrap = d.querySelector('.preise .wrap'), wr = wrap.getBoundingClientRect(), pad = parseFloat(getComputedStyle(wrap).paddingLeft) || 22;
-    var xl = Math.max(10, wr.left + pad - 26), xr = Math.min(W - 10, wr.right - pad + 26);
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
-    var pr = d.getElementById('portal').getBoundingClientRect();
-    var sx = pr.left + pr.width / 2 - mr.left, sy = pr.bottom - top - pr.height * .02;
-    /* Der Faden bleibt im rechten Rand, mit sanfter Welle; er schneidet nie durch Text */
-    var amp = Math.max(0, Math.min(22, (W - wr.right + pad - 26) / 2 - 8));
-    var dd = 'M' + sx + ' ' + sy + ' C' + sx + ' ' + (sy + 60) + ' ' + xr + ' ' + (sy + 50) + ' ' + xr + ' ' + (sy + 110);
-    var y = sy + 110, rich = -1, ende = Math.max(y + 100, H - 24);
-    while(y < ende){
-      var yn = Math.min(ende, y + 360), x1 = xr + rich * amp;
-      dd += ' C' + xr + ' ' + (y + 120) + ' ' + x1 + ' ' + (yn - 120) + ' ' + x1 + ' ' + yn;
-      y = yn; rich = -rich;
-      if(y < ende){ var yn2 = Math.min(ende, y + 360); dd += ' C' + x1 + ' ' + (y + 120) + ' ' + xr + ' ' + (yn2 - 120) + ' ' + xr + ' ' + yn2; y = yn2; }
-    }
-    zug.setAttribute('d', dd);
-    len = zug.getTotalLength(); mainTop = top; letzteH = d.documentElement.scrollHeight;
-    if(cssZeit && !reduce){
-      var nm = 'zeichnen' + (++zaehler), kf = '@keyframes ' + nm + '{', N = 150;
-      for(var i = 0; i < N; i++) kf += (i / N * 100).toFixed(2) + '%{stroke-dashoffset:' + (1 - laenge(i / N)).toFixed(4) + '}';
-      kz.textContent = kf + '100%{stroke-dashoffset:0}}';
-      zug.style.animationName = nm; /* neuer Name, damit der Browser die neuen Stützpunkte übernimmt */
-    }
-    stand();
-  }
-  /* Scroll-Anteil f (0 bis 1) -> Anteil der Pfadlänge, so dass die Spitze bei 80 % der Bildschirmhöhe sitzt */
-  function laenge(f){
-    var ziel = f * (d.documentElement.scrollHeight - w.innerHeight) + w.innerHeight * .8 - mainTop;
-    if(f >= .985) return 1;
-    var lo = 0, hi = len;
-    for(var k = 0; k < 14; k++){ var m = (lo + hi) / 2; if(zug.getPointAtLength(m).y < ziel) lo = m; else hi = m; }
-    return lo / len;
-  }
-  function stand(){
-    if(!len) return;
-    if(d.documentElement.scrollHeight !== letzteH) neu();
-    var f = Math.min(1, Math.max(0, w.scrollY / Math.max(1, d.documentElement.scrollHeight - w.innerHeight)));
-    if(reduce){ zug.style.strokeDashoffset = 0; return; }
-    var l = laenge(f);
-    if(!cssZeit) zug.style.strokeDashoffset = 1 - l;
-    else { var o = parseFloat(getComputedStyle(zug).strokeDashoffset); if(!isNaN(o)) l = 1 - o; } /* Spitze genau dort, wo die Linie wirklich endet */
-    if(l > .004){ var p = zug.getPointAtLength(l * len); kopf.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ') scale(' + (w.innerWidth < 600 ? .66 : 1) + ')'); kopf.style.display = ''; }
-    else kopf.style.display = 'none';
-  }
-  var tick = false;
-  w.addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(function(){ tick = false; stand(); }); } }, {passive:true});
-  var rt;
-  function neu(){ clearTimeout(rt); rt = setTimeout(bauen, 120); }
-  w.addEventListener('resize', neu);
-  w.addEventListener('load', bauen);
-  if('ResizeObserver' in w) new ResizeObserver(neu).observe(d.body);
-  if(d.fonts && d.fonts.ready) d.fonts.ready.then(bauen);
-  bauen();
-
-  /* Klebende Leiste (Handy): erst nach den Einstiegs-Knöpfen, weg am Kontaktabschnitt */
-  var bar = d.getElementById('bar'), cta = d.querySelector('.hero .cta'), kon = d.getElementById('kontakt');
-  if(bar && cta && kon && 'IntersectionObserver' in w){
-    var imHero = true, imKon = false;
-    function leiste(){ bar.classList.toggle('off', imHero || imKon); }
-    new IntersectionObserver(function(es){ es.forEach(function(e){ imHero = e.isIntersecting || e.boundingClientRect.top > 0; leiste(); }); }).observe(cta);
-    new IntersectionObserver(function(es){ es.forEach(function(e){ imKon = e.isIntersecting; leiste(); }); }, {threshold:.25}).observe(kon);
-  } else if(bar){ bar.classList.remove('off'); }
-
-  /* Öffnungszeiten: die Zeile von heute hervorheben (Berliner Zeit) */
-  try{
-    var wd = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[new Intl.DateTimeFormat('en-US',{weekday:'short',timeZone:'Europe/Berlin'}).format(new Date())];
-    d.querySelectorAll('.hours tr[data-wt]').forEach(function(tr){
-      if(tr.dataset.wt.split(',').indexOf(String(wd)) > -1){
-        tr.classList.add('heute');
-        var s = d.createElement('span'); s.className = 'tag'; s.textContent = 'heute';
-        tr.querySelector('th').appendChild(s);
-      }
-    });
-  }catch(e){}
-})();
-</script>
+<script src="start.js"></script>
 </body>
 </html>
