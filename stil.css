@@ -3,9 +3,9 @@
    Kontraste (Text auf Grund, WCAG AA mindestens 4,5:1):
    --ink auf --bg, --muted auf --bg, --paper-ink auf --paper, --paper-muted auf --paper, --bg auf --gold (Knopf). */
 :root{
-  --bg:#2b2216; --surface:#382d1e; --ink:#f4eee2; --muted:#d0c3ab;
-  --paper:#f1e8da; --paper-ink:#2b2216; --paper-muted:#64533c;
-  --gold:#c8963e; --gold-deep:#7f560f; --gold-soft:#e6c47c; --btn-ink:#1f170c;
+  --bg:#1c2a40; --surface:#24344e; --ink:#f4eee2; --muted:#d0c3ab;
+  --paper:#f1e8da; --paper-ink:#1c2a40; --paper-muted:#4a5870;
+  --gold:#c8963e; --gold-deep:#7f560f; --gold-soft:#e6c47c; --btn-ink:#131d2e;
   --cp:clamp(22px,5vw,72px);
   --f:'Newsreader',Georgia,'Times New Roman',serif;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -76,7 +76,7 @@ html:not(.js) nav ul a{font-size:1rem!important}
 .paper .btn{background:var(--paper-ink);border-color:var(--paper-ink);color:var(--paper)}
 .paper .btn:hover{background:#000;border-color:#000}
 .paper .btn.ghost{background:transparent;color:var(--paper-ink);border-color:var(--paper-ink)}
-.paper .btn.ghost:hover{background:#2b22161a}
+.paper .btn.ghost:hover{background:#1622351a}
 .btn.gross{min-height:66px;font-size:1.3rem;padding:0 2em}
 
 /* Fußzeile */

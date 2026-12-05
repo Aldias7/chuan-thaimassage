@@ -2,7 +2,7 @@
    Auftrag des Kunden: sichtbare, schöne Bewegung, teuer und edel. Wo das den Regeln des taste-skill widerspricht
    (Glanz, Leuchten, Verläufe, Partikel), gilt der Kundenwunsch. Stellen sind mit „KUNDENWUNSCH“ markiert.
    Bewegung nur über transform/opacity/stroke-dashoffset; prefers-reduced-motion stellt alles auf den Endzustand. */
-:root{--gold-hi:#ffd98a;--tief:#1b1309;--korn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .75 0 0 0 0 .45 0 0 0 .5 -.14'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+:root{--gold-hi:#ffd98a;--tief:#131d2e;--korn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .75 0 0 0 0 .45 0 0 0 .5 -.14'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
 body{overflow-x:clip}
 
 /* Körnung auf den dunklen Flächen (KUNDENWUNSCH: Tiefe statt flacher Fläche) */
@@ -10,7 +10,7 @@ body{overflow-x:clip}
 .korn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--korn);opacity:.55;pointer-events:none}
 
 /* ===== Einstieg ===== */
-main section.hero{position:relative;background:radial-gradient(120% 70% at 50% 0%,#3b2d19 0%,var(--bg) 62%);overflow:hidden;padding:0} /* KUNDENWUNSCH: Lichtführung */
+main section.hero{position:relative;background:radial-gradient(120% 70% at 50% 0%,#23334d 0%,var(--bg) 62%);overflow:hidden;padding:0} /* KUNDENWUNSCH: Lichtführung */
 .hero .wrap{position:relative;z-index:1;display:grid;gap:20px;justify-items:center;text-align:center;padding-top:6px;padding-bottom:92px}
 .staub{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .htext{display:flex;flex-direction:column;align-items:center;gap:16px;min-width:0}
@@ -48,7 +48,7 @@ main section.hero{position:relative;background:radial-gradient(120% 70% at 50% 0
 @keyframes hoch{from{clip-path:inset(100% -20px 0 -20px)}to{clip-path:inset(-20px -20px 0 -20px)}}
 .bogen img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:foto 2.2s var(--ease) .7s both}
 @keyframes foto{from{transform:scale(1.14);filter:brightness(.55)}}
-.bogen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,var(--bg),rgba(43,34,22,0))}
+.bogen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,var(--bg),rgba(22,34,53,0))}
 .lotus{position:absolute;left:-19%;width:138%;max-width:none;bottom:-8%;overflow:visible}
 .pt{transform-box:fill-box;transform-origin:50% 100%;animation:bloom 1.25s var(--ease) var(--d) both}
 @keyframes bloom{from{transform:rotate(0deg) scale(.03);opacity:0}30%{opacity:1}to{transform:rotate(var(--a)) scale(var(--s))}}
@@ -148,7 +148,7 @@ h2{font-size:clamp(2.3rem,1.4rem + 3.2vw,4.2rem);max-width:14ch}
 .band img{width:100%;height:124%;object-fit:cover;object-position:50% 58%;transform:translate3d(0,var(--py,0%),0) scale(1.04);will-change:transform}
 
 /* Gutschein: dunkle Karte, die sich neigt und glänzt */
-.gutschein{position:relative;overflow:hidden;background:radial-gradient(70% 60% at 78% 52%,#4a381e 0%,var(--bg) 70%)} /* KUNDENWUNSCH: Lichtführung */
+.gutschein{position:relative;overflow:hidden;background:radial-gradient(70% 60% at 78% 52%,#2d405d 0%,var(--bg) 70%)} /* KUNDENWUNSCH: Lichtführung */
 .gutschein .wrap{position:relative;z-index:1;display:grid;gap:52px;align-items:center}
 .gutschein p+p{margin-top:16px}
 .gutschein .chan{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
@@ -156,7 +156,7 @@ h2{font-size:clamp(2.3rem,1.4rem + 3.2vw,4.2rem);max-width:14ch}
 .v-schwebe{animation:schwebe 9s ease-in-out infinite;transform-style:preserve-3d}
 .v3d.aktiv .v-schwebe{animation:none}
 @keyframes schwebe{0%,100%{transform:rotateY(-7deg) rotateX(3deg)}50%{transform:rotateY(7deg) rotateX(-3deg)}}
-.voucher{position:relative;aspect-ratio:1.62;color:var(--gold-soft);background:linear-gradient(135deg,#46341a 0%,#2a1f10 55%,#3b2b15 100%);border:2px solid var(--gold);border-radius:6px;overflow:hidden;box-shadow:0 34px 60px -24px rgba(0,0,0,.75),0 0 0 1px rgba(255,217,138,.2) inset;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .9s var(--ease);will-change:transform}
+.voucher{position:relative;aspect-ratio:1.62;color:var(--gold-soft);background:linear-gradient(135deg,#2a3c58 0%,#18253a 55%,#22324c 100%);border:2px solid var(--gold);border-radius:6px;overflow:hidden;box-shadow:0 34px 60px -24px rgba(0,0,0,.75),0 0 0 1px rgba(255,217,138,.2) inset;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .9s var(--ease);will-change:transform}
 .v3d.aktiv .voucher{transition:transform .12s linear}
 .voucher::before{content:"";position:absolute;inset:0;background:var(--korn);opacity:.5}
 .v-gitter{position:absolute;inset:10px;border:1px solid rgba(230,196,124,.5);pointer-events:none}
@@ -177,11 +177,11 @@ h2{font-size:clamp(2.3rem,1.4rem + 3.2vw,4.2rem);max-width:14ch}
 .hours{width:100%;max-width:540px;border-collapse:collapse;margin-top:34px}
 .hours th,.hours td{padding:17px 18px;text-align:left;font-weight:400}
 .hours td{text-align:right;white-space:nowrap}
-.hours tr:nth-child(odd){background:#2b22160d}
+.hours tr:nth-child(odd){background:#1622350d}
 .hours tr.heute{background:var(--bg);color:var(--ink)}
 .hours .tag{display:inline-block;margin-left:.7em;font-size:.95rem;font-style:italic;color:var(--gold-soft)}
 @media(max-width:520px){.hours th,.hours td{padding:15px 12px;font-size:1.05rem}.hours .tag{display:block;margin:0}}
-.nur-termin{margin-top:22px;padding:20px 24px;background:#2b22160d;max-width:540px}
+.nur-termin{margin-top:22px;padding:20px 24px;background:#1622350d;max-width:540px}
 address{font-style:normal;margin-top:28px;font-size:clamp(1.4rem,1.2rem + .8vw,1.8rem);line-height:1.35}
 address strong{font-weight:500}
 .route{margin-top:26px}
@@ -192,11 +192,11 @@ address strong{font-weight:500}
 @media(min-width:1000px){.zeiten .wrap{grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,110px)}}
 
 /* Fragen */
-.faq-sec{background:radial-gradient(60% 60% at 12% 30%,#40301a 0%,var(--bg) 70%)}
+.faq-sec{background:radial-gradient(60% 60% at 12% 30%,#263752 0%,var(--bg) 70%)}
 .faq-sec .wrap{position:relative;z-index:1;display:grid;gap:36px;align-items:start}
 .faq{display:grid;gap:8px;max-width:720px}
-.faq details{background:#46391f;transition:background .3s,transform .4s var(--ease)}
-.faq details:hover,.faq details[open]{background:#54452a}
+.faq details{background:#2b3d59;transition:background .3s,transform .4s var(--ease)}
+.faq details:hover,.faq details[open]{background:#35486a}
 .faq details:hover{transform:translateX(4px)}
 .faq summary{cursor:pointer;list-style:none;padding:22px 24px;display:flex;justify-content:space-between;gap:20px;min-height:64px;align-items:center;font-size:1.35rem}
 .faq summary::-webkit-details-marker{display:none}
