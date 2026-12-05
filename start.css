@@ -276,3 +276,9 @@ footer .big.in .ch{animation:folie 2.6s var(--ease) .2s both}
 @media(prefers-reduced-motion:reduce){.leuchte{display:none}}
 /* Handy: die klebende Leiste bietet Anrufen/WhatsApp, deshalb keine doppelten Knöpfe im Preisabschnitt */
 @media(max-width:999px){.js .preise .intro .cta{display:none}}
+
+/* 05.12.2026: echter Gutschein (Bild der Druckfassung) statt gezeichnetem Platzhalter; Kippen, Schweben und Glanz bleiben */
+.voucher.echt{aspect-ratio:2;background:#131d2e;border:0}
+.voucher.echt::before{display:none}
+.voucher .v-bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+
