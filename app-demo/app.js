@@ -193,7 +193,7 @@
     var code = normalisiere(text);
     var g = finde(db, code);
     if (!g) { throw new GutscheinFehler('Diesen Code gibt es in dieser Demo nicht.'); }
-    if (zahlart !== 'bar' && zahlart !== 'Überweisung') { throw new GutscheinFehler('Bitte wählen Sie, wie bezahlt wurde.'); }
+    if (['bar','Überweisung','PayPal','Karte'].indexOf(zahlart) < 0) { throw new GutscheinFehler('Bitte wählen Sie, wie bezahlt wurde.'); }
     g.bezahlt = true; g.zahlart = zahlart;
     return auswerten(g, heute);
   }
@@ -460,6 +460,8 @@
     return { zurueck: 'neuVon', inhalt: [titel('Schon bezahlt?'), sehr('Hat der Kunde den Gutschein schon bezahlt?'),
       knopf('Ja, bar', 'haupt', function () { wahl(true, 'bar'); }),
       knopf('Ja, per Überweisung', 'haupt', function () { wahl(true, 'Überweisung'); }),
+      knopf('Ja, mit PayPal', 'haupt', function () { wahl(true, 'PayPal'); }),
+      knopf('Ja, mit Karte', 'haupt', function () { wahl(true, 'Karte'); }),
       knopf('Noch nicht bezahlt', 'zweit', function () { wahl(false, ''); })] };
   };
 
@@ -602,6 +604,8 @@
     return { zurueck: 'karte', inhalt: [titel('Wie wurde bezahlt?'), sehr('Bitte nur eintragen, wenn das Geld wirklich da ist.'),
       knopf('Bar', 'haupt', function () { w('bar'); }),
       knopf('Per Überweisung', 'haupt', function () { w('Überweisung'); }),
+      knopf('Mit PayPal', 'haupt', function () { w('PayPal'); }),
+      knopf('Mit Karte', 'haupt', function () { w('Karte'); }),
       knopf('Nein, zurück', 'zweit', function () { gehe('karte'); })] };
   };
   SCHIRME.bezahltFertig = function () {
