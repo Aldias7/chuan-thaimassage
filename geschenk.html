@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ihre Geschenkkarte – Chuan Thai- und Gesundheitsmassagen</title>
+<meta name="theme-color" content="#131d2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231c2a40'/%3E%3Cpath d='M32 12 48 34H16z M32 52 16 34h32z' fill='%23c8963e'/%3E%3C/svg%3E">
+<link rel="preload" href="schriften/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="schriften/newsreader.css">
+<link rel="stylesheet" href="geschenk.css">
+</head>
+<body>
+<header class="gkopf">
+  <a class="marke" href="./" aria-label="Chuan Thai- und Gesundheitsmassagen, zur Startseite"><span class="ch">Chuan</span><span class="zu">Thai- und Gesundheitsmassagen</span></a>
+</header>
+
+<main id="inhalt">
+  <noscript><p class="meldung">Für die digitale Geschenkkarte wird JavaScript benötigt. Bitte schalten Sie es ein oder melden Sie sich bei uns: Telefon/WhatsApp <a href="tel:+491749082582">+49 174 9082582</a>.</p></noscript>
+
+  <!-- Fehlerfall: wird nur gezeigt, wenn der Link nicht stimmt -->
+  <section id="fehler" class="meldung" hidden aria-live="polite">
+    <h1>Dieser Link ist unvollständig</h1>
+    <p id="fehlertext">Beim Öffnen der Geschenkkarte ist etwas schiefgelaufen. Der Link wurde vermutlich beim Kopieren abgeschnitten.</p>
+    <p>Bitte öffnen Sie den Link aus der E-Mail oder Nachricht noch einmal, oder melden Sie sich bei uns, wir helfen gern weiter:</p>
+    <p class="kontaktzeile"><a href="tel:+491749082582">Telefon/WhatsApp +49 174 9082582</a><br><a href="mailto:kontakt@chuan-thaimassage.de">kontakt@chuan-thaimassage.de</a></p>
+  </section>
+
+  <!-- Die Karte: Text wird von geschenk.js ausschließlich per textContent eingesetzt -->
+  <section id="karteBereich" hidden>
+    <article class="karte" id="karte" aria-labelledby="fuerzeile">
+      <span class="ecke e1" aria-hidden="true"></span><span class="ecke e2" aria-hidden="true"></span>
+      <span class="ecke e3" aria-hidden="true"></span><span class="ecke e4" aria-hidden="true"></span>
+      <span class="glanz" aria-hidden="true"></span>
+      <p class="kopfzeile">Chuan · Geschenkgutschein</p>
+      <h1 class="fuer" id="fuerzeile"><span class="klein">Ein Geschenk für</span><span class="name" id="fuer">Sie</span></h1>
+      <p class="von" id="vonZeile" hidden>von <span id="von"></span></p>
+      <div class="raute" aria-hidden="true"></div>
+      <p class="was" id="was"></p>
+      <blockquote class="gruss" id="grussBox" hidden><p id="gruss"></p></blockquote>
+      <div class="codefeld">
+        <span class="beschr" id="codeBeschr">Gutschein-Code</span>
+        <p class="code" id="code" aria-labelledby="codeBeschr"></p>
+      </div>
+      <p class="gueltig" id="gueltigZeile" hidden>Gültig bis <span id="gueltig"></span></p>
+    </article>
+
+    <section class="einloesen" aria-labelledby="einl-h">
+      <h2 id="einl-h">So lösen Sie ein</h2>
+      <p>Termin vereinbaren (Telefon/WhatsApp <a href="tel:+491749082582" class="nw">+49 174 9082582</a> oder <a href="mailto:kontakt@chuan-thaimassage.de">kontakt@chuan-thaimassage.de</a>) und den Code nennen oder diese Karte zeigen. Nur nach Terminvereinbarung, Mo–Fr 8–17 Uhr.</p>
+      <p class="adresse">Fährstraße 41, 15890 Eisenhüttenstadt<br><span>im Fitnesscenter „Freizeit Point“</span></p>
+
+      <div class="knoepfe" id="knoepfe">
+        <a class="knopf gold" id="waTermin" href="https://wa.me/491749082582" rel="noopener noreferrer">Termin per WhatsApp</a>
+        <a class="knopf" href="tel:+491749082582">Anrufen</a>
+        <button class="knopf" type="button" id="teilen">Weiterschenken</button>
+        <button class="knopf" type="button" id="drucken">Ausdrucken</button>
+      </div>
+
+      <div class="teilenfallback" id="teilenFallback" hidden>
+        <p>Diesen Link verschicken:</p>
+        <div class="knoepfe">
+          <a class="knopf" id="waTeilen" href="https://wa.me/" rel="noopener noreferrer">Per WhatsApp teilen</a>
+          <button class="knopf" type="button" id="kopieren">Link kopieren</button>
+        </div>
+        <p class="rueck" id="rueck" role="status"></p>
+      </div>
+
+      <p class="hinweis">Ob ein Gutschein gültig ist, prüft der Salon beim Einlösen.</p>
+    </section>
+  </section>
+</main>
+
+<footer class="gfuss">
+  <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
+  <p>© Chuan Thai- und Gesundheitsmassagen</p>
+</footer>
+<script src="geschenk.js"></script>
+</body>
+</html>
