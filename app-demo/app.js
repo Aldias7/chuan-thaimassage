@@ -14,13 +14,13 @@
   var BASIS_URL = 'https://chuan-thaimassage.de/geschenk.html';
 
   var PREISLISTE = [
-    ['Traditionelle Thaimassage, 1 Std.', 5000],
+    ['Traditionelle Thaimassage, 1 Std.', 5500],
     ['Aroma-Öl-Massage, 1 Std.', 5500],
     ['Thaimassage inkl. Aroma-Öl, 1 Std.', 6000],
-    ['Kopf-Hals-Schulter-Massage, 40 Min.', 4000],
+    ['Thaimassage inkl. Aroma-Öl, 90 Min.', 8000],
+    ['Kopf-Hals-Schulter-Massage, 30 Min.', 3500],
     ['Rückenmassage, 30 Min.', 3500],
-    ['Fußmassage, 30 Min.', 3500],
-    ['Gesichtsmassage, 10 Min.', 1000]
+    ['Fußmassage, 30 Min.', 3500]
   ];
 
   function GutscheinFehler(meldung) { this.name = 'GutscheinFehler'; this.message = meldung; }
