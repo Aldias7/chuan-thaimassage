@@ -14,9 +14,9 @@
   var BASIS_URL = 'https://chuan-thaimassage.de/geschenk.html';
 
   var PREISLISTE = [
-    ['Traditionelle Thaimassage, 1 Std.', 5500],
-    ['Aroma-Öl-Massage, 1 Std.', 5500],
-    ['Thaimassage inkl. Aroma-Öl, 1 Std.', 6000],
+    ['Traditionelle Thaimassage, 60 Min.', 5500],
+    ['Aroma-Öl-Massage, 60 Min.', 5500],
+    ['Thaimassage inkl. Aroma-Öl, 60 Min.', 6000],
     ['Thaimassage inkl. Aroma-Öl, 90 Min.', 8000],
     ['Kopf-Hals-Schulter-Massage, 30 Min.', 3500],
     ['Rückenmassage, 30 Min.', 3500],
@@ -246,9 +246,9 @@
     function einl(tageVor, cent) { return { am: tageZurueck(heute, tageVor), betrag_cent: cent }; }
     return { gutscheine: [
       { code: codeAusKoerper('WQ8AC5J'), ausgestellt: heute, gueltig_bis: gueltigBis(heute), wert_cent: 6000,
-        behandlung: 'Thaimassage inkl. Aroma-Öl, 1 Std.', fuer: 'Lena', von: 'Tom', bezahlt: false, zahlart: '', einl: [] },
+        behandlung: 'Thaimassage inkl. Aroma-Öl, 60 Min.', fuer: 'Lena', von: 'Tom', bezahlt: false, zahlart: '', einl: [] },
       { code: codeAusKoerper('KX4M7QD'), ausgestellt: tageZurueck(heute, 2), gueltig_bis: gueltigBis(tageZurueck(heute, 2)), wert_cent: 5000,
-        behandlung: 'Traditionelle Thaimassage, 1 Std.', fuer: 'Anna Becker', von: 'Max', bezahlt: true, zahlart: 'bar', einl: [] },
+        behandlung: 'Traditionelle Thaimassage, 60 Min.', fuer: 'Anna Becker', von: 'Max', bezahlt: true, zahlart: 'bar', einl: [] },
       { code: codeAusKoerper('RT9HN2W'), ausgestellt: tageZurueck(heute, 40), gueltig_bis: gueltigBis(tageZurueck(heute, 40)), wert_cent: 10000,
         behandlung: '', fuer: 'Herr Schmidt', von: 'Familie Schmidt', bezahlt: true, zahlart: 'Überweisung', einl: [einl(12, 4000)] },
       { code: codeAusKoerper('DM6PV3E'), ausgestellt: tageZurueck(heute, 90), gueltig_bis: gueltigBis(tageZurueck(heute, 90)), wert_cent: 3500,
